@@ -7,10 +7,18 @@ export function bundledResourcesRoot(): string {
 
 /**
  * Study notes root: directory containing `en/` and `ru/` (or legacy flat `*.md`).
- * Default: `<app>/resources`. Dev: `MYCONSPECT_NOTES_ROOT=../mc-content`.
+ * Default: `<app>/resources`. Dev: `DEVPRIMER_NOTES_ROOT=../mc-content`.
  */
+export function notesRootFromEnv(): string | undefined {
+  const next = process.env.DEVPRIMER_NOTES_ROOT?.trim();
+  if (next) {
+    return next;
+  }
+  return process.env.MYCONSPECT_NOTES_ROOT?.trim();
+}
+
 export function resourcesRoot(): string {
-  const raw = process.env.MYCONSPECT_NOTES_ROOT?.trim();
+  const raw = notesRootFromEnv();
   if (raw) {
     return path.resolve(/* turbopackIgnore: true */ process.cwd(), raw);
   }

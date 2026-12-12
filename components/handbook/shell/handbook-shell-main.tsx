@@ -12,12 +12,6 @@ import {
 const shellTransition =
   "transition-[width,box-shadow] duration-200 ease-out motion-reduce:transition-none";
 
-const collapseHandleTransition =
-  "transition-[left,transform] duration-200 ease-out motion-reduce:transition-none";
-
-const asideRevealTransition =
-  "transition-opacity duration-200 ease-out motion-reduce:transition-none";
-
 const HOVER_CLOSE_DELAY_MS = 120;
 
 export function HandbookShellMain({ children }: { children: React.ReactNode }) {
@@ -64,38 +58,6 @@ export function HandbookShellMain({ children }: { children: React.ReactNode }) {
     [cancelHoverClose, isCollapseHandleTarget, pinnedCollapsed, setHoverOpen],
   );
 
-  const handleCollapseHandleEnter = useCallback(
-    (event: React.MouseEvent) => {
-      event.stopPropagation();
-      cancelHoverClose();
-      if (pinnedCollapsed) {
-        setHoverOpen(false);
-      }
-    },
-    [cancelHoverClose, pinnedCollapsed, setHoverOpen],
-  );
-
-  const handleCollapseHandleLeave = useCallback(
-    (event: React.MouseEvent) => {
-      if (!pinnedCollapsed) {
-        return;
-      }
-      const related = event.relatedTarget;
-      if (
-        !(related instanceof Node) ||
-        !sidebarHoverRef.current?.contains(related)
-      ) {
-        return;
-      }
-      if (isCollapseHandleTarget(related)) {
-        return;
-      }
-      cancelHoverClose();
-      setHoverOpen(true);
-    },
-    [cancelHoverClose, isCollapseHandleTarget, pinnedCollapsed, setHoverOpen],
-  );
-
   const handleHoverZoneLeave = useCallback(
     (event: React.MouseEvent) => {
       if (!pinnedCollapsed) {
@@ -118,19 +80,18 @@ export function HandbookShellMain({ children }: { children: React.ReactNode }) {
     [pinnedCollapsed, scheduleHoverClose],
   );
 
-  const sidebarPinnedOpen = !pinnedCollapsed;
-  const peekOpen = pinnedCollapsed && hoverOpen;
-  const sidebarWidth = sidebarPinnedOpen
+  const sidebarVisuallyOpen = !pinnedCollapsed || hoverOpen;
+  const sidebarWidth = sidebarVisuallyOpen
     ? "var(--handbook-sidebar-width)"
     : "var(--handbook-sidebar-collapsed-rail)";
+
   return (
     <div className="relative flex min-h-0 flex-1 items-stretch overflow-visible">
       <div
         ref={sidebarHoverRef}
         style={{ width: sidebarWidth }}
         className={[
-          "relative z-50 hidden h-full min-h-0 shrink-0 self-stretch border-border md:flex md:flex-col",
-          peekOpen ? "border-r-0" : "border-r",
+          "relative z-50 hidden h-full min-h-0 shrink-0 self-stretch border-r border-border md:flex md:flex-col",
           shellTransition,
           "overflow-visible",
           pinnedCollapsed && !hoverOpen
@@ -140,37 +101,18 @@ export function HandbookShellMain({ children }: { children: React.ReactNode }) {
         onMouseEnter={openHoverSidebar}
         onMouseLeave={handleHoverZoneLeave}
       >
-        <div
-          className={[
-            "relative min-h-0 w-full flex-1",
-            peekOpen ? "overflow-visible" : "overflow-hidden",
-          ].join(" ")}
-        >
-          {sidebarPinnedOpen ? (
+        <div className="relative min-h-0 w-full flex-1 overflow-hidden">
+          {sidebarVisuallyOpen ? (
             <HandbookSidebarAside
               id="handbook-desktop-sidebar"
               collapsed={false}
               className="flex h-full w-[var(--handbook-sidebar-width)] border-r-0"
             />
-          ) : peekOpen ? (
-            <HandbookSidebarAside
-              id="handbook-desktop-sidebar"
-              collapsed={false}
-              className={[
-                "absolute inset-y-0 left-0 z-50 flex h-full w-[var(--handbook-sidebar-width)] border-r border-border bg-surface shadow-lg",
-                asideRevealTransition,
-                "opacity-100",
-              ].join(" ")}
-            />
           ) : (
             <HandbookSidebarAside
               id="handbook-desktop-sidebar"
               collapsed
-              className={[
-                "flex h-full w-[var(--handbook-sidebar-width)] border-r-0",
-                asideRevealTransition,
-                "pointer-events-none opacity-0",
-              ].join(" ")}
+              className="pointer-events-none flex h-full w-[var(--handbook-sidebar-width)] border-r-0 opacity-0"
             />
           )}
           {pinnedCollapsed && !hoverOpen ? (
@@ -183,13 +125,13 @@ export function HandbookShellMain({ children }: { children: React.ReactNode }) {
 
         <div
           data-sidebar-collapse-handle
-          className={[
-            sidebarCollapseHandleAnchorClass,
-            peekOpen ? "left-[var(--handbook-sidebar-width)]" : "left-full",
-            collapseHandleTransition,
-          ].join(" ")}
-          onMouseEnter={handleCollapseHandleEnter}
-          onMouseLeave={handleCollapseHandleLeave}
+          className={[sidebarCollapseHandleAnchorClass, "left-0 w-full"].join(
+            " ",
+          )}
+          onMouseEnter={(event) => {
+            event.stopPropagation();
+            cancelHoverClose();
+          }}
         >
           <SidebarCollapseHandle />
         </div>

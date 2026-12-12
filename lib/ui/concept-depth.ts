@@ -1,4 +1,7 @@
-export const CONCEPT_DEPTH_STORAGE_KEY = "myconspect.conceptDepth";
+import { migrateLocalStorageItem } from "@/lib/ui/migrate-local-storage-item";
+
+export const CONCEPT_DEPTH_STORAGE_KEY = "devprimer.conceptDepth";
+const CONCEPT_DEPTH_STORAGE_KEY_LEGACY = "myconspect.conceptDepth";
 
 export type ConceptDepth = "quick" | "detailed";
 
@@ -16,7 +19,10 @@ export function subscribeConceptDepth(onStoreChange: () => void): () => void {
   }
   conceptDepthListeners.add(onStoreChange);
   const onStorage = (event: StorageEvent) => {
-    if (event.key === CONCEPT_DEPTH_STORAGE_KEY) {
+    if (
+      event.key === CONCEPT_DEPTH_STORAGE_KEY ||
+      event.key === CONCEPT_DEPTH_STORAGE_KEY_LEGACY
+    ) {
       onStoreChange();
     }
   };
@@ -32,7 +38,11 @@ export function readConceptDepth(): ConceptDepth {
     return "quick";
   }
   try {
-    const stored = window.localStorage.getItem(CONCEPT_DEPTH_STORAGE_KEY);
+    const stored =
+      migrateLocalStorageItem(
+        CONCEPT_DEPTH_STORAGE_KEY_LEGACY,
+        CONCEPT_DEPTH_STORAGE_KEY,
+      ) ?? window.localStorage.getItem(CONCEPT_DEPTH_STORAGE_KEY);
     return stored === "detailed" ? "detailed" : "quick";
   } catch {
     return "quick";

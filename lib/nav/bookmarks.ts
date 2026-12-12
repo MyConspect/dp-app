@@ -1,7 +1,9 @@
 import {
   BOOKMARKS_MAX,
   BOOKMARKS_STORAGE_KEY,
+  BOOKMARKS_STORAGE_KEY_LEGACY,
 } from "@/lib/constants/bookmarks";
+import { migrateLocalStorageItem } from "@/lib/ui/migrate-local-storage-item";
 import { sectionFromPathname } from "@/lib/nav/section";
 import type { HandbookSection } from "@/lib/nav/types";
 
@@ -98,7 +100,11 @@ export function readBookmarks(): readonly Bookmark[] {
     return EMPTY_BOOKMARKS;
   }
   try {
-    const raw = window.localStorage.getItem(BOOKMARKS_STORAGE_KEY);
+    const raw =
+      migrateLocalStorageItem(
+        BOOKMARKS_STORAGE_KEY_LEGACY,
+        BOOKMARKS_STORAGE_KEY,
+      ) ?? window.localStorage.getItem(BOOKMARKS_STORAGE_KEY);
     if (!raw) {
       cache = EMPTY_BOOKMARKS;
       return cache;

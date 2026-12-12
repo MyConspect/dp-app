@@ -5,7 +5,9 @@ import { fileURLToPath } from "node:url";
 const appRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function resolveNotesRoot() {
-  const raw = process.env.MYCONSPECT_NOTES_ROOT?.trim();
+  const raw =
+    process.env.DEVPRIMER_NOTES_ROOT?.trim() ||
+    process.env.MYCONSPECT_NOTES_ROOT?.trim();
   if (raw) {
     return path.resolve(appRoot, raw);
   }
@@ -31,7 +33,7 @@ if (!notesReady(notesRoot)) {
     `ensure-resources: missing study notes (expected ${path.join(notesRoot, "en", "*.md")})`,
   );
   console.error(
-    "CI: checkout mc-content and set MYCONSPECT_NOTES_ROOT. Local: see .env.example.",
+    "CI: checkout mc-content and set DEVPRIMER_NOTES_ROOT (or MYCONSPECT_NOTES_ROOT). Local: see .env.example.",
   );
   process.exit(1);
 }

@@ -8,8 +8,8 @@ import "./globals.css";
 import "./handbook-content.css";
 
 export const metadata: Metadata = {
-  title: "MyConspect",
-  description: "Study handbook",
+  title: "DevPrimer",
+  description: "Developer study & interview handbook",
 };
 
 export default async function RootLayout({

@@ -1,6 +1,6 @@
-# MyConspect
+# DevPrimer
 
-Browse-only study handbook. Conspect markdown lives in `resources/en` and `resources/ru` (same basenames — see `.cursor/rules/locale-sync.mdc`) and is turned into static pages at build time. Edit notes in the separate **[mc-content](https://github.com/MyConspect/mc-content)** repo (or a local `resources/` tree). This app repo gitignores `resources/`; Vercel and CI shallow-clone mc-content at build time (`scripts/ensure-resources.ts`).
+Browse-only developer study & interview handbook. Conspect markdown lives in `resources/en` and `resources/ru` (same basenames — see `.cursor/rules/locale-sync.mdc`) and is turned into static pages at build time. Edit notes in the separate **[mc-content](https://github.com/DevPrimer/mc-content)** repo (or a local `resources/` tree). This app repo gitignores `resources/`; Vercel and CI shallow-clone mc-content at build time (`scripts/ensure-resources.ts`).
 
 Live site: [https://myconspect.vercel.app](https://myconspect.vercel.app).
 
@@ -54,9 +54,9 @@ Set `NEXT_PUBLIC_SITE_URL` (no trailing slash) for absolute sitemap and robots U
 
 ## CI/CD
 
-### Study notes on deploy (mc-app + [mc-content](https://github.com/MyConspect/mc-content))
+### Study notes on deploy (mc-app + [mc-content](https://github.com/DevPrimer/mc-content))
 
-Notes live in **mc-content** (`en/` + `ru/` at repo root, or the same under `resources/`). **GitHub Actions** uses the canonical URL `https://github.com/MyConspect/mc-content.git` (or SSH when a deploy key is configured). Set **one** auth method on **MyConspect/mc-app**:
+Notes live in **mc-content** (`en/` + `ru/` at repo root, or the same under `resources/`). **GitHub Actions** uses the canonical URL `https://github.com/DevPrimer/mc-content.git` (or SSH when a deploy key is configured). Set **one** auth method on **DevPrimer/mc-app**:
 
 | Secret / variable       | Required | Purpose                                                                                                   |
 | ----------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
@@ -68,7 +68,7 @@ On [Vercel](https://vercel.com/docs/projects/environment-variables) (Production 
 
 | Variable              | Required | Purpose                                                              |
 | --------------------- | -------- | -------------------------------------------------------------------- |
-| `RESOURCES_GIT_URL`   | Yes      | HTTPS clone URL, e.g. `https://github.com/MyConspect/mc-content.git` |
+| `RESOURCES_GIT_URL`   | Yes      | HTTPS clone URL, e.g. `https://github.com/DevPrimer/mc-content.git` |
 | `RESOURCES_GIT_TOKEN` | No       | PAT with repo read access                                            |
 | `RESOURCES_GIT_REF`   | No       | Branch or tag (default `main`)                                       |
 
@@ -80,10 +80,10 @@ For **GitHub Actions production deploy** (`.github/workflows/ci.yml` `deploy` jo
 | `VERCEL_ORG_ID`     | Yes      | Team ID — **myconspect** uses `team_rQid9ofaphV3xSDDgz4HNRBa`                |
 | `VERCEL_PROJECT_ID` | Yes      | Project ID — **myconspect** uses `prj_l3xAcgdWkUfVoouKCs0zd1ZLNARW`          |
 
-`VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are already configured on **MyConspect/mc-app**. Create **`VERCEL_TOKEN`** at [vercel.com/account/tokens](https://vercel.com/account/tokens), then:
+`VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are already configured on **DevPrimer/mc-app**. Create **`VERCEL_TOKEN`** at [vercel.com/account/tokens](https://vercel.com/account/tokens), then:
 
 ```bash
-gh secret set VERCEL_TOKEN --repo MyConspect/mc-app
+gh secret set VERCEL_TOKEN --repo DevPrimer/mc-app
 ```
 
 After `check` passes on a push to `main`, the workflow runs `vercel build --prod` and `vercel deploy --prebuilt --prod --archive=tgz`. The **`--archive=tgz`** flag is required on Hobby: a plain prebuilt upload ships thousands of traced files (~3.6GB for this app) and hits Vercel’s **`api-upload-free`** limit (5000 files / 24h). This works even when the Vercel **Git** integration is mislinked after an org transfer. Once Git deploys reliably again, you can remove the `deploy` job to avoid duplicate production builds.
@@ -92,7 +92,7 @@ After `check` passes on a push to `main`, the workflow runs `vercel build --prod
 
 ### Content-only updates (mc-content without mc-app code changes)
 
-1. Push to **[mc-content](https://github.com/MyConspect/mc-content)** `main` (or the branch in `RESOURCES_GIT_REF`).
+1. Push to **[mc-content](https://github.com/DevPrimer/mc-content)** `main` (or the branch in `RESOURCES_GIT_REF`).
 2. Redeploy **mc-app** (push an empty commit, merge to `main`, or redeploy in Vercel). CI resolves the notes commit SHA and caches `resources/` + `public/search-index/` under that SHA.
 3. **Prebuild is incremental:** only tracks whose markdown files changed get a new `public/search-index/<locale>/<track>.json`. Unchanged tracks are reused. `ensure-resources` skips re-cloning when the cached tree already matches `CONTENT_REVISION`. Sidebar outline audit skips when nothing changed.
 
@@ -105,18 +105,18 @@ GitHub Actions:
 - `.github/workflows/ci.yml` — `npm ci`, lint, tests, `check-order`, production build, Cypress sidebar E2E on push and PRs to `main` / `dev`; on **push to `main`**, deploys production to Vercel after `check` (needs `VERCEL_*` secrets below)
 - `.github/workflows/check-conspect.yml` — scheduled source URL audit (same secrets)
 
-Production and preview deploys run automatically through the [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github): push to **`MyConspect/mc-app`** `main` ships production; pull requests get preview URLs. Install the [Vercel GitHub App](https://github.com/apps/vercel) on the **MyConspect** org with access to **mc-app** if the project is not already connected.
+Production and preview deploys run automatically through the [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github): push to **`DevPrimer/mc-app`** `main` ships production; pull requests get preview URLs. Install the [Vercel GitHub App](https://github.com/apps/vercel) on the **DevPrimer** org with access to **mc-app** if the project is not already connected.
 
 ### Production not updating after pushes to `main`
 
 **Symptom:** GitHub Actions on `main` run, but the [Vercel project](https://vercel.com/docs/projects/overview) (**myconspect**) shows no new deployments and production stays on an old commit.
 
-**Root cause (stale Git link after repo move):** `mc-app` lives under **`MyConspect/mc-app`**, but Vercel can still be linked to the pre-transfer owner (`radomir-radionov/mc-app`). The stored `link.org` in project settings may not match the org that receives pushes. Webhooks from **MyConspect** then never start a build, even though `productionBranch` is still `main` and CI on GitHub succeeds.
+**Root cause (stale Git link after repo move):** `mc-app` lives under **`DevPrimer/mc-app`**, but Vercel can still be linked to the pre-transfer owner (`radomir-radionov/mc-app`). The stored `link.org` in project settings may not match the org that receives pushes. Webhooks from **DevPrimer** then never start a build, even though `productionBranch` is still `main` and CI on GitHub succeeds.
 
 **Fix (Git integration):**
 
-1. Vercel → **myconspect** → **Settings → Git** — connected repository must be **`MyConspect/mc-app`**, production branch **`main`** (disconnect and reconnect if the owner is wrong).
-2. GitHub → **MyConspect** org → **GitHub Apps** → **Vercel** — grant access to **mc-app**.
+1. Vercel → **myconspect** → **Settings → Git** — connected repository must be **`DevPrimer/mc-app`**, production branch **`main`** (disconnect and reconnect if the owner is wrong).
+2. GitHub → **DevPrimer** org → **GitHub Apps** → **Vercel** — grant access to **mc-app**.
 3. Redeploy latest **`main`** once (Deployments → Redeploy, or an empty push).
 
 **Fix (auto deploy today):** merge the `deploy` job on `main` and set **`VERCEL_TOKEN`** (see above). Production ships from GitHub Actions after `check` passes; Cypress failures on `main` do not block deploy. Deploy must use **`vercel deploy --prebuilt --prod --archive=tgz`** (already in `ci.yml` on `dev`).

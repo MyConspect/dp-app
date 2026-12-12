@@ -1,14 +1,14 @@
 /**
  * Cross-check mc-content H1 / Intro sections vs catalog snapshot twins.
- * Run: MYCONSPECT_NOTES_ROOT=../mc-content npx tsx scripts/audit-md-title-twins.ts
+ * Run: DEVPRIMER_NOTES_ROOT=../mc-content npx tsx scripts/audit-md-title-twins.ts
  */
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 import { CLUSTER_MARKDOWN_BASENAME } from "../lib/catalog/cluster-topic-files";
 import { SUBJECT_SNAPSHOT } from "../lib/catalog/subjects-snapshot";
+import { resourcesRoot } from "../lib/resourcesRoot";
 
-const contentRoot = process.env.MYCONSPECT_NOTES_ROOT ?? "../mc-content";
-const enRoot = join(contentRoot, "en");
+const enRoot = join(resourcesRoot(), "en");
 
 function h1(basename: string): string | null {
   const path = join(enRoot, `${basename}.md`);

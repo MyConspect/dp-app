@@ -1,6 +1,6 @@
 /**
  * Policy A (sibling group) golden checks for concept title-bar pager.
- * Run: MYCONSPECT_NOTES_ROOT=../mc-content npm run audit:concept-pager
+ * Run: DEVPRIMER_NOTES_ROOT=../mc-content npm run audit:concept-pager
  */
 import { conceptPagerNeighbors } from "../lib/nav/concept-pager";
 import { getHandbookNav } from "../lib/nav/build-nav-for-locale";

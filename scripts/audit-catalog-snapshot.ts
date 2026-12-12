@@ -1,6 +1,6 @@
 /**
  * Catalog snapshot vs cluster map vs track child counts.
- * Run: MYCONSPECT_NOTES_ROOT=../mc-content npx tsx scripts/audit-catalog-snapshot.ts
+ * Run: DEVPRIMER_NOTES_ROOT=../mc-content npx tsx scripts/audit-catalog-snapshot.ts
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";

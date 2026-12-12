@@ -7,7 +7,7 @@ import {
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { siteUpdatedDisplay } from "@/lib/site-updated";
 
-const GITHUB_URL = "https://github.com/MyConspect/mc-app";
+const GITHUB_URL = "https://github.com/DevPrimer/mc-app";
 const LINKEDIN_URL = "https://www.linkedin.com/in/radomir-radionov/";
 
 const iconLinkClass =

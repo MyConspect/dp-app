@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MyConspectLogo } from "@/components/brand/myconspect-logo";
+import { DevPrimerLogo } from "@/components/brand/devprimer-logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { HandbookHeaderSearch } from "@/components/handbook/shell/handbook-header-search";
 import { HandbookMobileMenuButton } from "@/components/handbook/shell/handbook-mobile-menu-button";
@@ -12,8 +12,8 @@ const logoLinkClass =
 export function HandbookHeader() {
   return (
     <header className="relative z-50 flex h-[56px] shrink-0 items-center gap-2 border-b border-border bg-surface px-3 sm:gap-3 sm:px-[18px]">
-      <Link href="/" aria-label="MyConspect home" className={logoLinkClass}>
-        <MyConspectLogo markClassName="size-7 md:size-5" />
+      <Link href="/" aria-label="DevPrimer home" className={logoLinkClass}>
+        <DevPrimerLogo markClassName="size-7 md:size-5" />
       </Link>
       <div className="flex min-w-0 flex-[1_1_0] items-center sm:px-1 md:px-3">
         <HandbookHeaderSearch />
