@@ -10,7 +10,7 @@ import {
   countDescendantConcepts,
   sidebarChildrenIndexed,
 } from "@/lib/nav/sidebar-index";
-import { isConceptRowId } from "@/lib/nav/row-id";
+import { isConceptRowId, isTrackSidebarRowId } from "@/lib/nav/row-id";
 import { slugify } from "@/lib/nav/slug";
 import type { NoteSearchEntry } from "@/lib/nav/search-sidebar";
 import type { ContentLocale } from "@/lib/i18n/locales";
@@ -92,6 +92,18 @@ function childListItemHtml(
   return `<li><a class="handbook-hub-link" href="${escapeHtml(child.href)}">${escapeHtml(child.label)}${qtyHtml}</a></li>`;
 }
 
+function childHubLinkLineHtml(
+  child: SidebarRow,
+  childIndex: Map<string | null, SidebarRow[]>,
+): string {
+  const qty = countDescendantConcepts(childIndex, child.id);
+  const showQty = !isConceptRowId(child.id) && qty > 0;
+  const qtyHtml = showQty
+    ? `<span class="handbook-hub-qty"> (${qty})</span>`
+    : "";
+  return `<div class="handbook-hub-line text-base"><a class="handbook-hub-link" href="${escapeHtml(child.href)}">${escapeHtml(child.label)}${qtyHtml}</a></div>`;
+}
+
 function childListItemsHtml(
   children: readonly SidebarRow[],
   childIndex: Map<string | null, SidebarRow[]>,
@@ -115,6 +127,30 @@ function hubWrapUnitsForList(
   return [
     `<div class="handbook-hub-wrap-unit handbook-hub-wrap-unit--subject-start">${headingHtml}<ul class="${HUB_LIST_CLASS} mt-0">${childListItemsHtml(sectionKids, childIndex)}</ul></div>`,
   ];
+}
+
+/** Sectioned hubs: one pack unit per child link so columns can share a section. */
+function hubWrapUnitsForSectionedSection(
+  headingHtml: string,
+  sectionKids: readonly SidebarRow[],
+  childIndex: Map<string | null, SidebarRow[]>,
+): string[] {
+  const units: string[] = [];
+  for (let i = 0; i < sectionKids.length; i++) {
+    const child = sectionKids[i];
+    if (i === 0) {
+      const li = childListItemHtml(child, childIndex);
+      units.push(
+        `<div class="handbook-hub-wrap-unit handbook-hub-wrap-unit--subject-start">${headingHtml}<ul class="${HUB_LIST_CLASS} mt-0">${li}</ul></div>`,
+      );
+    } else {
+      const line = childHubLinkLineHtml(child, childIndex);
+      units.push(
+        `<div class="handbook-hub-wrap-unit handbook-hub-wrap-unit--subject-continued">${line}</div>`,
+      );
+    }
+  }
+  return units;
 }
 
 function hubFlatHeadingHtml(title: string): string {
@@ -147,7 +183,7 @@ function sectionedSubjectHeadingHtml(section: SidebarRow): string {
   return `<h2 class="handbook-hub-section-title text-xl font-semibold tracking-tight"><a class="handbook-hub-section-link" href="${escapeHtml(section.href)}">${escapeHtml(section.label)}</a></h2>`;
 }
 
-/** Sectioned hub: one wrap unit per sidebar section (heading + full child list). */
+/** Sectioned hub: subject heading + one wrap unit per child link (packer fills columns). */
 export function sectionedHubHtml(
   title: string,
   sections: SidebarRow[],
@@ -171,7 +207,7 @@ export function sectionedHubHtml(
       continue;
     }
 
-    units.push(...hubWrapUnitsForList(heading, sectionKids, childIndex));
+    units.push(...hubWrapUnitsForSectionedSection(heading, sectionKids, childIndex));
   }
   return `<article class="${HUB_CLUSTER_WRAP_CLASS}">${units.join("")}</article>`;
 }
@@ -363,7 +399,7 @@ export function buildSidebarFromCatalog(
       const kids = childrenOf(node.id);
       let title = row.label;
       let html = hubHtmlForLayout(layout, row.label, kids, childIndex);
-      if (kids.length === 1) {
+      if (kids.length === 1 && !isTrackSidebarRowId(node.id)) {
         const loneKid = kids[0];
         // Keep subject hub when the only child is still a sidebar cluster row.
         if (!loneKid.id.startsWith("clu:")) {

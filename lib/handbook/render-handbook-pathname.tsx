@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ConceptDetailArticle } from "@/components/handbook/concept-detail-article";
+import { HandbookSectionedHubPage } from "@/components/handbook/handbook-sectioned-hub-page";
 import {
   getHandbookConceptPage,
   getHandbookPageHtml,
@@ -39,14 +40,9 @@ export async function renderHandbookPathname(pathname: string) {
   const hubRow = findRowByHref(nav.rows, pathname);
   const sectionedHub = hubRow?.hubLayout === "sectioned";
 
-  return (
-    <div
-      className={
-        sectionedHub
-          ? "handbook-page handbook-page--sectioned-hub"
-          : "handbook-page"
-      }
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  if (sectionedHub) {
+    return <HandbookSectionedHubPage html={html} />;
+  }
+
+  return <div className="handbook-page" dangerouslySetInnerHTML={{ __html: html }} />;
 }

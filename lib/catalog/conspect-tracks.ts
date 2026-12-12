@@ -38,7 +38,6 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "databases",
     section: "conspect",
     label: { en: "Databases", ru: "Databases" },
-    hubLayout: "sectioned",
   },
   {
     id: "track-testing",

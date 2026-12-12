@@ -6,7 +6,7 @@ import { PARSE_LOGIC_REVISION } from "@/lib/parse/load";
 import { resourcesRoot } from "@/lib/resourcesRoot";
 
 /** Bump when catalog → nav build logic changes (invalidates process nav cache). */
-export const HANDBOOK_NAV_BUILD_REVISION = 31;
+export const HANDBOOK_NAV_BUILD_REVISION = 34;
 
 function fileMtimeStamp(absPath: string): string {
   try {

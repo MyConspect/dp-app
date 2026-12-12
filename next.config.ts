@@ -68,11 +68,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/interviews/databases",
-        destination: "/interviews/databases/sql",
-        permanent: true,
-      },
-      {
         source: "/interviews/backend/backend-languages",
         destination: "/interviews/backend/go",
         permanent: true,
