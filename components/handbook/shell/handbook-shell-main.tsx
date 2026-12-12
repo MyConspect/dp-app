@@ -148,7 +148,7 @@ export function HandbookShellMain({ children }: { children: React.ReactNode }) {
             <HandbookBreadcrumbs />
           </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-[18px]">
+        <div className="handbook-main-scroll min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto p-[18px]">
           {children}
         </div>
       </main>

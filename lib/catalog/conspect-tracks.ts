@@ -12,6 +12,7 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "computer-science",
     section: "conspect",
     label: { en: "Computer Science", ru: "Computer Science" },
+    hubLayout: "sectioned",
   },
   {
     id: "track-frontend",
@@ -20,6 +21,7 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "frontend",
     section: "conspect",
     label: { en: "Frontend", ru: "Frontend" },
+    hubLayout: "sectioned",
   },
   {
     id: "track-backend",
@@ -36,6 +38,7 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "databases",
     section: "conspect",
     label: { en: "Databases", ru: "Databases" },
+    hubLayout: "sectioned",
   },
   {
     id: "track-testing",
@@ -44,6 +47,7 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "testing",
     section: "conspect",
     label: { en: "Testing", ru: "Testing" },
+    hubLayout: "sectioned",
   },
   {
     id: "track-ai",
@@ -52,6 +56,7 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "ai",
     section: "conspect",
     label: { en: "AI", ru: "AI" },
+    hubLayout: "sectioned",
   },
   {
     id: "track-advanced",
@@ -60,6 +65,7 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "advanced",
     section: "conspect",
     label: { en: "Advanced", ru: "Advanced" },
+    hubLayout: "sectioned",
   },
   {
     id: "track-other",
@@ -68,5 +74,6 @@ export const CONSPECT_TRACK_NODES: CatalogNode[] = [
     segment: "other",
     section: "conspect",
     label: { en: "Other", ru: "Other" },
+    hubLayout: "sectioned",
   },
 ];

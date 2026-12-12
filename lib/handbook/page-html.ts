@@ -3,6 +3,8 @@ import type { ContentLocale } from "@/lib/i18n/locales";
 import {
   conceptBodyShellHtml,
   conceptHtml,
+  hubFlatPageHtml,
+  sectionedHubHtml,
   topicHtml,
 } from "@/lib/nav/build-from-catalog";
 import { getHandbookNav } from "@/lib/nav/build-nav-for-locale";
@@ -84,11 +86,6 @@ export async function getHandbookPageHtml(
     return fallback;
   }
 
-  const basename = basenameForRow(row);
-  if (!basename) {
-    return fallback;
-  }
-
   const conceptRef = parseConceptRowId(row.id);
   if (conceptRef) {
     const concept = await loadParsedConcept(
@@ -102,12 +99,28 @@ export async function getHandbookPageHtml(
     return conceptHtml(concept.title, concept.html);
   }
 
+  const childIndex = buildChildrenIndex(nav.rows);
+  const children = sidebarChildrenIndexed(childIndex, row.id);
+
+  if (row.hubLayout === "sectioned") {
+    return sectionedHubHtml(row.label, children, childIndex);
+  }
+
+  if (row.id.startsWith("grp:") && children.length > 0) {
+    return hubFlatPageHtml(row.label, children, childIndex);
+  }
+
   if (fallback) {
     return fallback;
   }
 
+  const basename = basenameForRow(row);
+  if (!basename) {
+    return children.length > 0
+      ? hubFlatPageHtml(row.label, children, childIndex)
+      : null;
+  }
+
   const parsed = await loadParsedTopic(basename, locale);
-  const childIndex = buildChildrenIndex(nav.rows);
-  const children = sidebarChildrenIndexed(childIndex, row.id);
   return topicHtml(parsed, children, childIndex, row.label);
 }

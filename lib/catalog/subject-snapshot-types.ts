@@ -1,3 +1,5 @@
+import type { CatalogHubLayout } from "@/lib/catalog/types";
+
 export type ClusterSnapshot = {
   id: string;
   title: string;
@@ -5,6 +7,8 @@ export type ClusterSnapshot = {
   navParentSlug?: string;
   /** From mc-content `catalog/topic-bindings.json` when set. */
   markdownBasename?: string;
+  /** When set, cluster hub uses sectioned layout (`sectionedHubHtml`). */
+  hubLayout?: CatalogHubLayout;
 };
 
 export type SubjectSnapshot = {
@@ -14,4 +18,6 @@ export type SubjectSnapshot = {
   clusters: ClusterSnapshot[];
   /** Topic file on the subject row (no extra cluster hop in nav). */
   markdownBasename?: string;
+  /** When set, subject hub uses sectioned layout (`sectionedHubHtml`). */
+  hubLayout?: CatalogHubLayout;
 };

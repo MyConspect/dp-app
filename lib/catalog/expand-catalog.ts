@@ -16,7 +16,10 @@ function trackNodeId(track: string): string {
   return `track-${track}`;
 }
 
-function conspectSubjectCountByTrack(): Map<string, number> {
+/** Tracks that always keep a subject row (e.g. Backend → Node.js → topics). */
+export const TRACKS_KEEP_SUBJECT_ROW = new Set(["backend"]);
+
+export function conspectSubjectCountByTrack(): Map<string, number> {
   const counts = new Map<string, number>();
   for (const subject of getSubjectSnapshot()) {
     if (!subjectHasConspectNav(subject)) {
@@ -28,11 +31,37 @@ function conspectSubjectCountByTrack(): Map<string, number> {
 }
 
 /**
- * When a track has exactly one subject, clusters attach to the track row so URLs
+ * When a track has exactly one conspect subject, clusters attach to the track row so URLs
  * stay `/conspect/{track}/{cluster}` (no redundant subject hop).
  */
-function hoistLoneSubject(track: string, counts: Map<string, number>): boolean {
+export function shouldHoistLoneConspectSubject(
+  track: string,
+  counts: Map<string, number>,
+): boolean {
+  if (TRACKS_KEEP_SUBJECT_ROW.has(track)) {
+    return false;
+  }
   return (counts.get(track) ?? 0) === 1;
+}
+
+export function expectedConspectTrackChildCount(
+  trackSegment: string,
+  subjectCounts: Map<string, number>,
+): number {
+  const subjects = subjectCounts.get(trackSegment) ?? 0;
+  if (subjects === 0) {
+    return 0;
+  }
+  if (shouldHoistLoneConspectSubject(trackSegment, subjectCounts)) {
+    const subject = getSubjectSnapshot().find(
+      (s) => s.track === trackSegment && subjectHasConspectNav(s),
+    );
+    if (!subject) {
+      return 0;
+    }
+    return conspectClustersForSubject(subject).length;
+  }
+  return subjects;
 }
 
 /**
@@ -75,7 +104,10 @@ export function catalogNodesFromSubjects(
     const clusters = conspectClustersForSubject(subject);
     const trackId = trackNodeId(subject.track);
     const subjectId = `subj:${subject.track}:${subject.slug}`;
-    const clustersUnderTrack = hoistLoneSubject(subject.track, subjectCounts);
+    const clustersUnderTrack = shouldHoistLoneConspectSubject(
+      subject.track,
+      subjectCounts,
+    );
 
     if (!clustersUnderTrack) {
       nodes.push({
@@ -88,6 +120,7 @@ export function catalogNodesFromSubjects(
         ...(subject.markdownBasename
           ? { markdownBasename: subject.markdownBasename }
           : {}),
+        ...(subject.hubLayout ? { hubLayout: subject.hubLayout } : {}),
       });
     }
 
@@ -126,6 +159,7 @@ export function catalogNodesFromSubjects(
         section: "conspect",
         label: { en: cluster.title, ru: cluster.title },
         ...(markdownBasename ? { markdownBasename } : {}),
+        ...(cluster.hubLayout ? { hubLayout: cluster.hubLayout } : {}),
       };
       nodes.push(node);
       clusterNodesBySegment.set(cluster.id, node);

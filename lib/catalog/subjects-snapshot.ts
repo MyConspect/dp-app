@@ -5,6 +5,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "core",
     title: "Core",
     track: "frontend",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "platform",
@@ -79,6 +80,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "css",
     title: "CSS",
     track: "frontend",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "core",
@@ -416,30 +418,37 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
       {
         id: "core",
         title: "Core",
+        hubLayout: "sectioned",
       },
       {
         id: "rendering",
         title: "Rendering",
+        hubLayout: "sectioned",
       },
       {
         id: "data",
         title: "Data",
+        hubLayout: "sectioned",
       },
       {
         id: "routing",
         title: "Routing",
+        hubLayout: "sectioned",
       },
       {
         id: "a11y-seo",
         title: "Accessibility, SEO & metadata",
+        hubLayout: "sectioned",
       },
       {
         id: "optimizations",
         title: "Optimizations",
+        hubLayout: "sectioned",
       },
       {
         id: "platform",
         title: "Platform",
+        hubLayout: "sectioned",
       },
       {
         id: "interview",
@@ -451,6 +460,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "web-api",
     title: "Web APIs",
     track: "frontend",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "core",
@@ -463,6 +473,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
       {
         id: "apps",
         title: "Apps",
+        hubLayout: "sectioned",
       },
       {
         id: "interview",
@@ -471,62 +482,80 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     ],
   },
   {
-    slug: "vue-nuxt",
-    title: "Vue & Nuxt",
+    slug: "vue",
+    title: "Vue",
     track: "frontend",
+    hubLayout: "sectioned",
+    markdownBasename: "4_vue",
+    clusters: [
+      { id: "core", title: "Core", hubLayout: "sectioned" },
+      { id: "vue-ssr", title: "SSR", hubLayout: "sectioned" },
+      { id: "ecosystem", title: "Ecosystem", hubLayout: "sectioned" },
+      { id: "interview", title: "Interview" },
+    ],
+  },
+  {
+    slug: "nuxt",
+    title: "Nuxt",
+    track: "frontend",
+    hubLayout: "sectioned",
+    markdownBasename: "4_nuxt",
+    clusters: [
+      { id: "core", title: "Core", hubLayout: "sectioned" },
+      { id: "data", title: "Data", hubLayout: "sectioned" },
+      { id: "additional", title: "Additional", hubLayout: "sectioned" },
+      { id: "interview", title: "Interview" },
+    ],
+  },
+  {
+    slug: "angular",
+    title: "Angular",
+    track: "frontend",
+    hubLayout: "sectioned",
+    markdownBasename: "4_angular",
     clusters: [
       { id: "core", title: "Core" },
-      { id: "vue-ssr", title: "SSR" },
+      { id: "platform", title: "Platform" },
       { id: "ecosystem", title: "Ecosystem" },
       { id: "interview", title: "Interview" },
-      { id: "angular-hub", title: "Angular" },
-      {
-        id: "angular-core",
-        title: "Angular Core",
-        navParentSlug: "angular-hub",
-      },
-      {
-        id: "angular-platform",
-        title: "Angular Platform",
-        navParentSlug: "angular-hub",
-      },
-      {
-        id: "angular-ecosystem",
-        title: "Angular Ecosystem",
-        navParentSlug: "angular-hub",
-      },
-      {
-        id: "angular-interview",
-        title: "Angular Interview",
-        navParentSlug: "angular-hub",
-      },
-      { id: "nuxt-core", title: "Nuxt Core" },
-      { id: "nuxt-data", title: "Nuxt Data" },
-      { id: "nuxt-additional", title: "Nuxt Additional" },
-      { id: "nuxt-interview", title: "Nuxt Interview" },
     ],
   },
   {
     slug: "nodejs",
     title: "Node.js",
     track: "backend",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "core",
         title: "Core",
+        hubLayout: "sectioned",
       },
       {
         id: "modules",
         title: "Modules",
+        hubLayout: "sectioned",
       },
       {
         id: "http",
         title: "HTTP",
+        hubLayout: "sectioned",
       },
       {
         id: "additional",
         title: "Additional",
       },
+      {
+        id: "interview",
+        title: "Interview",
+      },
+    ],
+  },
+  {
+    slug: "go",
+    title: "Go",
+    track: "backend",
+    clusters: [
       {
         id: "interview",
         title: "Interview",
@@ -545,6 +574,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
       {
         id: "sql",
         title: "SQL",
+        hubLayout: "sectioned",
       },
       {
         id: "nosql",
@@ -553,11 +583,20 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
       {
         id: "orm",
         title: "ORM",
+        hubLayout: "sectioned",
       },
       {
         id: "additional",
         title: "Additional",
+        hubLayout: "sectioned",
       },
+    ],
+  },
+  {
+    slug: "sql",
+    title: "SQL",
+    track: "databases",
+    clusters: [
       {
         id: "interview",
         title: "Interview",
@@ -589,20 +628,10 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     ],
   },
   {
-    slug: "backend-languages",
-    title: "Languages",
-    track: "backend",
-    clusters: [
-      {
-        id: "interview",
-        title: "Interview",
-      },
-    ],
-  },
-  {
     slug: "git",
     title: "Git",
     track: "other",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "core",
@@ -611,10 +640,12 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
       {
         id: "branching",
         title: "Branching",
+        hubLayout: "sectioned",
       },
       {
         id: "team",
         title: "Team",
+        hubLayout: "sectioned",
       },
       {
         id: "interview",
@@ -633,6 +664,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "data-structures",
     title: "Data Structures",
     track: "computer-science",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "linear",
@@ -656,6 +688,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "algorithms",
     title: "Algorithms",
     track: "computer-science",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "intro",
@@ -679,14 +712,17 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "system-design",
     title: "System design",
     track: "computer-science",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "core",
         title: "Core",
+        hubLayout: "sectioned",
       },
       {
         id: "architecture",
         title: "Architecture",
+        hubLayout: "sectioned",
       },
       {
         id: "principles",
@@ -729,6 +765,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "build",
     title: "Build & CI",
     track: "other",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "core",
@@ -762,6 +799,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "cursor",
     title: "Cursor",
     track: "ai",
+    hubLayout: "sectioned",
     clusters: [
       {
         id: "core",
@@ -801,6 +839,7 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "sdlc",
     title: "SDLC",
     track: "ai",
+    hubLayout: "sectioned",
     clusters: [{ id: "lifecycle", title: "Lifecycle" }],
   },
   {

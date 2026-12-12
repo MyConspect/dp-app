@@ -6,7 +6,11 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { CLUSTER_MARKDOWN_BASENAME } from "../lib/catalog/cluster-topic-files";
 import { CONSPECT_TRACK_NODES } from "../lib/catalog/conspect-tracks";
-import { buildPhaseCatalog } from "../lib/catalog/expand-catalog";
+import {
+  buildPhaseCatalog,
+  conspectSubjectCountByTrack,
+  expectedConspectTrackChildCount,
+} from "../lib/catalog/expand-catalog";
 import { SUBJECT_SNAPSHOT } from "../lib/catalog/subjects-snapshot";
 import { getHandbookNav } from "../lib/nav/build-nav-for-locale";
 import { resourcesRoot } from "../lib/resourcesRoot";
@@ -20,30 +24,11 @@ const LONE_SUBJECT_ALLOWLIST = new Set([
   "other/python",
 ]);
 
-function subjectCountByTrack(): Map<string, number> {
-  const counts = new Map<string, number>();
-  for (const subject of SUBJECT_SNAPSHOT) {
-    counts.set(subject.track, (counts.get(subject.track) ?? 0) + 1);
-  }
-  return counts;
-}
-
-function expectedTrackChildren(
-  trackSegment: string,
-  subjectCounts: Map<string, number>,
-): number {
-  const subjects = subjectCounts.get(trackSegment) ?? 0;
-  if (subjects === 1) {
-    const subject = SUBJECT_SNAPSHOT.find((s) => s.track === trackSegment);
-    return subject?.clusters.length ?? 0;
-  }
-  return subjects;
-}
 
 function main() {
   const failures: string[] = [];
   const warnings: string[] = [];
-  const subjectCounts = subjectCountByTrack();
+  const subjectCounts = conspectSubjectCountByTrack();
   const catalog = buildPhaseCatalog();
   const { rows } = getHandbookNav("en");
 
@@ -103,7 +88,7 @@ function main() {
       continue;
     }
     const childCount = rows.filter((r) => r.parentId === trackId).length;
-    const expected = expectedTrackChildren(segment, subjectCounts);
+    const expected = expectedConspectTrackChildCount(segment, subjectCounts);
     if (childCount !== expected) {
       failures.push(
         `track ${segment}: ${childCount} direct children, expected ${expected} (subjects=${subjectCounts.get(segment) ?? 0})`,

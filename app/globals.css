@@ -40,6 +40,11 @@
 }
 
 :root {
+  /* App header + main breadcrumb + main padding — sectioned hub column height budget. */
+  --handbook-sectioned-column-max-height: calc(100dvh - 56px - 46px - 36px);
+  --handbook-hub-column-width: 320px;
+  --handbook-hub-column-gap: 0.5rem;
+
   --handbook-sidebar-width: 310px;
   --handbook-sidebar-footer-height: 52px;
   --handbook-sidebar-collapsed-rail: 26px;
@@ -134,6 +139,10 @@
 }
 
 /* Hub child lists — match concept index: gray row, gold on hover (see production index). */
+.handbook-page {
+  --handbook-hub-link-hover: lab(76.3898% 14.5258 98.4589);
+}
+
 .handbook-page .handbook-hub-list > li {
   color: var(--color-muted-foreground);
 }
@@ -144,23 +153,143 @@
 
 .handbook-page .handbook-hub-list > li:hover,
 .handbook-page .handbook-hub-list > li:has(.handbook-hub-link:hover) {
-  color: lab(76.3898% 14.5258 98.4589);
+  color: var(--handbook-hub-link-hover);
 }
 
 .handbook-page .handbook-hub-list > li:hover::marker,
 .handbook-page .handbook-hub-list > li:has(.handbook-hub-link:hover)::marker {
-  color: lab(76.3898% 14.5258 98.4589);
+  color: var(--handbook-hub-link-hover);
 }
 
 .handbook-page .handbook-hub-link {
   color: inherit;
   font-weight: 500;
   text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.handbook-page .handbook-hub-section-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.handbook-page .handbook-hub-section-title:hover,
+.handbook-page .handbook-hub-section-title:has(.handbook-hub-section-link:hover) {
+  color: var(--handbook-hub-link-hover);
 }
 
 .handbook-page .handbook-hub-qty {
   font-weight: 400;
   font-variant-numeric: tabular-nums;
+}
+
+.handbook-page .handbook-hub-list {
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Sectioned hubs: 320px tracks inside main width; page grows tall → main scroll. */
+.handbook-page--sectioned-hub,
+.handbook-page:has(.handbook-hub-sectioned) {
+  container-type: inline-size;
+  container-name: handbook-hub;
+  width: 100%;
+  max-width: 100%;
+  min-height: min-content;
+  overflow: visible;
+}
+
+.handbook-main-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.handbook-page .handbook-hub-sectioned {
+  width: 100%;
+  max-width: 100%;
+}
+
+.handbook-page .handbook-hub-sectioned--cluster-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.handbook-page .handbook-hub-wrap-unit {
+  width: 100%;
+  max-width: var(--handbook-hub-column-width);
+  margin-bottom: 0.5rem;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.handbook-page .handbook-hub-wrap-unit:last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * Multicol: N × 320px packed left (--handbook-hub-cols from main width).
+ * Container width = N·320 + gaps → no stretch, tight gutter; page grows vertically.
+ */
+@container handbook-hub (min-width: 680px) {
+  .handbook-page .handbook-hub-sectioned--cluster-wrap {
+    --handbook-hub-cols: 2;
+    column-count: var(--handbook-hub-cols);
+    column-width: var(--handbook-hub-column-width);
+    column-gap: var(--handbook-hub-column-gap);
+    width: min(
+      100%,
+      calc(
+        var(--handbook-hub-cols) * var(--handbook-hub-column-width) +
+          (var(--handbook-hub-cols) - 1) * var(--handbook-hub-column-gap)
+      )
+    );
+  }
+
+  .handbook-page .handbook-hub-wrap-unit {
+    width: var(--handbook-hub-column-width);
+    max-width: none;
+  }
+}
+
+@container handbook-hub (min-width: 976px) {
+  .handbook-page .handbook-hub-sectioned--cluster-wrap {
+    --handbook-hub-cols: 3;
+  }
+}
+
+@container handbook-hub (min-width: 1304px) {
+  .handbook-page .handbook-hub-sectioned--cluster-wrap {
+    --handbook-hub-cols: 4;
+  }
+}
+
+@container handbook-hub (min-width: 1632px) {
+  .handbook-page .handbook-hub-sectioned--cluster-wrap {
+    --handbook-hub-cols: 5;
+  }
+}
+
+.handbook-page .handbook-hub-sectioned .handbook-hub-section-title {
+  margin: 0 0 0.5rem;
+}
+
+.handbook-page .handbook-hub-sectioned--cluster-wrap .handbook-hub-section-title {
+  margin: 0 0 0.125rem;
+}
+
+.handbook-page .handbook-hub-sectioned--cluster-wrap .handbook-hub-wrap-unit--subject-start {
+  margin-top: 0;
+}
+
+.handbook-page .handbook-hub-sectioned--cluster-wrap .handbook-hub-wrap-unit {
+  padding: 0;
 }
 
 /* Breadcrumb trail — one row, horizontal scroll (scrollbar hidden). */
