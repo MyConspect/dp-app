@@ -195,15 +195,8 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
     slug: "typescript",
     title: "TypeScript",
     track: "frontend",
+    // Order matches https://www.typescriptlang.org/docs/handbook/intro.html (handbook → Reference last).
     clusters: [
-      {
-        id: "utility-types",
-        title: "Utility Types",
-      },
-      {
-        id: "reference",
-        title: "Reference",
-      },
       {
         id: "basics",
         title: "The Basics",
@@ -214,47 +207,48 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
       },
       {
         id: "types",
-        title: "Types",
+        title: "Everyday Types",
       },
       {
         id: "types-values",
         title: "Values",
+        navParentSlug: "types",
       },
       {
         id: "types-shapes",
         title: "Object shapes",
+        navParentSlug: "types",
       },
       {
         id: "types-combining",
         title: "Combining types",
+        navParentSlug: "types",
       },
       {
         id: "types-safety",
         title: "Type safety",
+        navParentSlug: "types",
       },
       {
         id: "types-code",
         title: "Types in code",
+        navParentSlug: "types",
       },
       {
         id: "narrowing-types",
-        title: "Narrowing types",
+        title: "Narrowing",
       },
       {
         id: "functions",
-        title: "Functions",
+        title: "More on Functions",
       },
       {
         id: "object-types",
-        title: "Object types",
+        title: "Object Types",
       },
       {
         id: "type-manipulation",
         title: "Type Manipulation",
-      },
-      {
-        id: "api-contracts",
-        title: "API contracts",
       },
       {
         id: "classes",
@@ -265,72 +259,97 @@ export const SUBJECT_SNAPSHOT: SubjectSnapshot[] = [
         title: "Modules",
       },
       {
+        id: "api-contracts",
+        title: "API contracts",
+      },
+      {
+        id: "reference",
+        title: "Reference",
+      },
+      {
         id: "utility-types",
-        title: "Catalog",
+        title: "Utility Types",
+        navParentSlug: "reference",
       },
       {
         id: "utility-object",
         title: "Object utilities",
+        navParentSlug: "utility-types",
       },
       {
         id: "utility-union-function",
         title: "Unions & functions",
+        navParentSlug: "utility-types",
       },
       {
         id: "cheat-sheets",
         title: "Cheat Sheets",
+        navParentSlug: "reference",
       },
       {
         id: "decorators",
         title: "Decorators",
+        navParentSlug: "reference",
       },
       {
         id: "declaration-merging",
         title: "Declaration Merging",
+        navParentSlug: "reference",
       },
       {
         id: "enums",
         title: "Enums",
+        navParentSlug: "reference",
       },
       {
         id: "iterators",
         title: "Iterators and Generators",
+        navParentSlug: "reference",
       },
       {
         id: "jsx",
         title: "JSX",
+        navParentSlug: "reference",
       },
       {
         id: "mixins",
         title: "Mixins",
+        navParentSlug: "reference",
       },
       {
         id: "namespaces",
         title: "Namespaces",
+        navParentSlug: "reference",
       },
       {
         id: "namespaces-modules",
         title: "Namespaces and Modules",
+        navParentSlug: "reference",
       },
       {
         id: "symbols",
         title: "Symbols",
+        navParentSlug: "reference",
       },
       {
         id: "triple-slash",
         title: "Triple-Slash Directives",
+        navParentSlug: "reference",
       },
       {
         id: "type-compatibility",
         title: "Type Compatibility",
+        navParentSlug: "reference",
       },
       {
         id: "type-inference",
         title: "Type Inference",
+        navParentSlug: "reference",
       },
       {
         id: "variable-declaration",
         title: "Variable Declaration",
+        navParentSlug: "reference",
       },
       {
         id: "interview",

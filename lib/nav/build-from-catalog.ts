@@ -4,6 +4,7 @@ import {
   materializeSidebarRows,
   type SidebarRowDraft,
 } from "@/lib/nav/build-sidebar-rows";
+import { flattenSingletonNavDrafts } from "@/lib/nav/flatten-singleton-nav";
 import {
   buildChildrenIndex,
   countDescendantConcepts,
@@ -33,6 +34,12 @@ function sidebarGroupLabel(group: string): string {
   return group.replace(/^\d+\.\s*/, "");
 }
 
+/** Skip redundant `grp:` when `##` title repeats the catalog topic label (Event Loop → Event loop). */
+function navLabelsMatch(a: string, b: string): boolean {
+  const norm = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase();
+  return norm(a) === norm(b);
+}
+
 /** Hub topic files — catalog children only; no parse concept rows. */
 function noteBodyBlob(searchText?: string): string {
   return (searchText ?? "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -52,6 +59,9 @@ function isCatalogHubMarkdown(
     return false;
   }
   if (markdownBasename.endsWith("_hub")) {
+    return true;
+  }
+  if (catalogSegment === "reference" && markdownBasename === "5_ts") {
     return true;
   }
   return catalogSegment === "angular-hub";
@@ -178,26 +188,38 @@ export function buildSidebarFromCatalog(
         );
       }
 
+      const groupSlugsInTopic = new Set(
+        parsed.concepts
+          .map((c) => (c.group ? slugify(c.group) : null))
+          .filter((s): s is string => s !== null),
+      );
+      const singleGroupInTopic = groupSlugsInTopic.size === 1;
+
       const groupRowId = new Map<string, string>();
       for (const concept of parsed.concepts) {
         const groupSlug = concept.group ? slugify(concept.group) : null;
         let parentId = node.id;
 
         if (groupSlug) {
-          let groupId = groupRowId.get(groupSlug);
-          if (!groupId) {
-            groupId = `grp:${node.id}:${groupSlug}`;
-            groupRowId.set(groupSlug, groupId);
-            drafts.push({
-              id: groupId,
-              step: 4,
-              label: sidebarGroupLabel(concept.group!),
-              parentId: node.id,
-              section: node.section,
-              segment: groupSlug,
-            });
+          const groupLabel = sidebarGroupLabel(concept.group!);
+          const skipGroupRow =
+            singleGroupInTopic || navLabelsMatch(groupLabel, label);
+          if (!skipGroupRow) {
+            let groupId = groupRowId.get(groupSlug);
+            if (!groupId) {
+              groupId = `grp:${node.id}:${groupSlug}`;
+              groupRowId.set(groupSlug, groupId);
+              drafts.push({
+                id: groupId,
+                step: 4,
+                label: groupLabel,
+                parentId: node.id,
+                section: node.section,
+                segment: groupSlug,
+              });
+            }
+            parentId = groupId;
           }
-          parentId = groupId;
         }
 
         drafts.push({
@@ -212,7 +234,8 @@ export function buildSidebarFromCatalog(
     }
   }
 
-  const rows = materializeSidebarRows(drafts);
+  const flattenedDrafts = flattenSingletonNavDrafts(drafts);
+  const rows = materializeSidebarRows(flattenedDrafts);
   const rowById = new Map(rows.map((row) => [row.id, row]));
   const childIndex = buildChildrenIndex(rows);
 
@@ -270,7 +293,7 @@ export function buildSidebarFromCatalog(
     }
   }
 
-  for (const draft of drafts) {
+  for (const draft of flattenedDrafts) {
     const row = rowById.get(draft.id);
     if (!row) {
       continue;
