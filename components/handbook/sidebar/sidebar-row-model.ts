@@ -62,10 +62,6 @@ export function sidebarRowStyle(
   };
 }
 
-function isDescendantPath(pathname: string, href: string): boolean {
-  return pathname.length > href.length && pathname.startsWith(`${href}/`);
-}
-
 export function handleBranchRowClick(
   e: MouseEvent<HTMLAnchorElement>,
   onToggle: (id: string, parentId: string | null) => void,
@@ -73,19 +69,8 @@ export function handleBranchRowClick(
   parentId: string | null,
   href: string,
   pathname: string,
-  step: SidebarRow["step"],
-  open: boolean,
 ): void {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-  if (isDescendantPath(pathname, href)) {
-    if (step <= 1) return;
-    if (open) {
-      e.preventDefault();
-      onToggle(id, parentId);
-    }
-    return;
-  }
 
   if (pathname !== href) return;
 

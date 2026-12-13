@@ -66,7 +66,7 @@ export async function getHandbookConceptPage(
 
   const bodyHtml = conceptBodyShellHtml(concept.html);
   return {
-    title: concept.title,
+    title: row.label,
     bodyHtml,
     showDepthSwitcher: conceptShowsDepthSwitcher(
       bodyHtml,
@@ -96,7 +96,7 @@ export async function getHandbookPageHtml(
     if (!concept) {
       return fallback;
     }
-    return conceptHtml(concept.title, concept.html);
+    return conceptHtml(row.label, concept.html);
   }
 
   const childIndex = buildChildrenIndex(nav.rows);

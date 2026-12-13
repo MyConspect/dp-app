@@ -218,7 +218,7 @@ function removeEmptyColumns(article: HTMLElement): void {
 }
 
 function fixPackedClipping(article: HTMLElement, maxCols: number): void {
-  let parts = [...article.querySelectorAll<HTMLElement>(`.${PART_CLASS}`)];
+  const parts = [...article.querySelectorAll<HTMLElement>(`.${PART_CLASS}`)];
   let carry: HTMLElement[] = [];
 
   for (let i = 0; i < parts.length; i++) {

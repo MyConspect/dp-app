@@ -75,8 +75,6 @@ export function SidebarNavRow({
             row.parentId,
             row.href,
             pathname,
-            row.step,
-            open,
           )
         }
         className={[shellClass, "pr-2"].join(" ")}

@@ -454,8 +454,8 @@ export function buildSidebarFromCatalog(
     }
     pages.push({
       href: row.href,
-      title: concept.title,
-      html: conceptHtml(concept.title, concept.html),
+      title: row.label,
+      html: conceptHtml(row.label, concept.html),
     });
   }
 
