@@ -82,6 +82,8 @@ On [Vercel](https://vercel.com/docs/projects/environment-variables) (Production 
 | `RESOURCES_GIT_TOKEN` | No       | PAT with repo read access                                            |
 | `RESOURCES_GIT_REF`   | No       | Branch or tag (default `main`)                                       |
 
+Do **not** set `MYCONSPECT_NOTES_ROOT` or `DEVPRIMER_NOTES_ROOT` on the Vercel project. Those are for local dev and CI; at runtime the app reads bundled `resources/` from the deployment. If those vars are set on Vercel, `/` may still work (static home) while every other handbook URL returns 500.
+
 ### Vercel target: MyConspect Host (Hobby)
 
 Production should ship to the **[myconspect](https://vercel.com/myconspect-host/myconspect)** project on team **[MyConspect Host](https://vercel.com/myconspect-host)** (`myconspect-nine.vercel.app`), not the old personal/DevPrimer-linked project.

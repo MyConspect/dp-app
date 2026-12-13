@@ -1,8 +1,21 @@
+import fs from "node:fs";
 import path from "node:path";
 
 /** Bundled study notes under the app root (CI/Vercel). */
 export function bundledResourcesRoot(): string {
   return path.join(process.cwd(), "resources");
+}
+
+function notesTreeLooksReady(root: string): boolean {
+  const enDir = path.join(root, "en");
+  try {
+    if (!fs.existsSync(enDir)) {
+      return false;
+    }
+    return fs.readdirSync(enDir).some((name) => name.endsWith(".md"));
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -18,9 +31,13 @@ export function notesRootFromEnv(): string | undefined {
 }
 
 export function resourcesRoot(): string {
+  const bundled = bundledResourcesRoot();
   const raw = notesRootFromEnv();
   if (raw) {
-    return path.resolve(/* turbopackIgnore: true */ process.cwd(), raw);
+    const resolved = path.resolve(/* turbopackIgnore: true */ process.cwd(), raw);
+    if (notesTreeLooksReady(resolved)) {
+      return resolved;
+    }
   }
-  return bundledResourcesRoot();
+  return bundled;
 }

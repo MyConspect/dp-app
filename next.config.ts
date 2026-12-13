@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./resources/**/*"],
+    "/[...path]": ["./resources/**/*"],
   },
   outputFileTracingExcludes: {
     "/*": [".env.local", ".env*.local"],
