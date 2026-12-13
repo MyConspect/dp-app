@@ -1,6 +1,6 @@
 /**
- * Nav vs page renderer checks. Run from mc-app:
- *   DEVPRIMER_NOTES_ROOT=../mc-content npx tsx scripts/verify-handbook-pages.ts
+ * Nav vs page renderer checks. Run from dp-app:
+ *   DEVPRIMER_NOTES_ROOT=../dp-content npx tsx scripts/verify-handbook-pages.ts
  */
 import {
   getHandbookConceptPage,

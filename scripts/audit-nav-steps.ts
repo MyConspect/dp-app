@@ -1,6 +1,6 @@
 /**
  * Audits full PHASE1 nav: parent chain, step = parent+1, hoist quirks.
- * Run: MYCONSPECT_NOTES_ROOT=../mc-content npx tsx scripts/audit-nav-steps.ts
+ * Run: MYCONSPECT_NOTES_ROOT=../dp-content npx tsx scripts/audit-nav-steps.ts
  */
 import { PHASE1_CATALOG, SUBJECT_SNAPSHOT } from "../lib/catalog";
 import { markdownBasenameForCluster } from "../lib/catalog/cluster-topic-files";

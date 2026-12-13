@@ -1,7 +1,7 @@
 /**
  * Example: production-shaped nav + search.
  *
- * **Step 1** — Parse mc-content (concepts, search text).
+ * **Step 1** — Parse dp-content (concepts, search text).
  * **Step 2** — Catalog from conspect (tracks, subjects, slugs, localized titles).
  * **Step 3** — Build `SidebarRow[]` + `SearchHit[]` **per locale** at build time; runtime uses pathname only.
  */
@@ -49,7 +49,7 @@ export const EXAMPLE_CATALOG_TOPICS: CatalogTopic[] = [
   },
 ];
 
-/** Parser output from mc-content markdown. */
+/** Parser output from dp-content markdown. */
 export const EXAMPLE_PARSED: ParsedTopicFile[] = [
   {
     catalogSlug: "core",

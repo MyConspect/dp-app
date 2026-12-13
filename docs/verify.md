@@ -1,9 +1,9 @@
 # Handbook verification
 
-Run from `mc-app`. Set content root for catalog-backed scripts:
+Run from `dp-app`. Set content root for catalog-backed scripts:
 
 ```bash
-export MYCONSPECT_NOTES_ROOT=../mc-content
+export MYCONSPECT_NOTES_ROOT=../dp-content
 ```
 
 | Command | Purpose |
@@ -24,7 +24,7 @@ export MYCONSPECT_NOTES_ROOT=../mc-content
 | `audit:nav-steps` | should pass | Step 5 parent + step 5 child allowed when depth is clamped |
 | `audit:catalog` | pass | |
 | `audit:concept-pager` | pass | |
-| `audit:note-links` | informational | Many unresolved legacy basename targets in mc-content |
+| `audit:note-links` | informational | Many unresolved legacy basename targets in dp-content |
 | `lint` | pass after `sectioned-hub-pack` prefer-const fix | |
 
 Sidebar empty state: if `findSectionRootId` returns null (broken nav build), the tree renders no rows.

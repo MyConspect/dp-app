@@ -7,7 +7,7 @@ on:
     branches: [main, dev]
 
 env:
-  MC_CONTENT_REPO: MyConspect/mc-content
+  DP_CONTENT_REPO: MyConspect/dp-content
 
 jobs:
   check:
@@ -15,39 +15,39 @@ jobs:
     permissions:
       contents: read
     env:
-      MC_CONTENT_TOKEN: ${{ secrets.MC_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
+      DP_CONTENT_TOKEN: ${{ secrets.DP_CONTENT_PAT || secrets.DP_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - name: Reject fork PRs (private mc-content)
+      - name: Reject fork PRs (private dp-content)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
         run: |
-          echo "::error::Fork PRs cannot clone private ${MC_CONTENT_REPO}. Push a branch to MyConspect/mc-app and open the PR from there."
+          echo "::error::Fork PRs cannot clone private ${DP_CONTENT_REPO}. Push a branch to MyConspect/dp-app and open the PR from there."
           exit 1
-      - name: Require mc-content token
+      - name: Require dp-content token
         run: |
-          if [ -z "${MC_CONTENT_TOKEN}" ]; then
-            echo "::error::Add repo secret MC_CONTENT_PAT (preferred) or RESOURCES_GIT_TOKEN with read access to ${MC_CONTENT_REPO}. GITHUB_TOKEN cannot read other private repos."
+          if [ -z "${DP_CONTENT_TOKEN}" ]; then
+            echo "::error::Add repo secret DP_CONTENT_PAT (preferred), DP_CONTENT_PAT, or RESOURCES_GIT_TOKEN with read access to ${DP_CONTENT_REPO}. GITHUB_TOKEN cannot read other private repos."
             exit 1
           fi
         env:
-          MC_CONTENT_TOKEN: ${{ env.MC_CONTENT_TOKEN }}
-      - name: Verify mc-content API access
+          DP_CONTENT_TOKEN: ${{ env.DP_CONTENT_TOKEN }}
+      - name: Verify dp-content API access
         run: |
-          code=$(curl -sS -o /tmp/mc-content-repo.json -w "%{http_code}" \
-            -H "Authorization: Bearer ${MC_CONTENT_TOKEN}" \
+          code=$(curl -sS -o /tmp/dp-content-repo.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${DP_CONTENT_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${MC_CONTENT_REPO}")
+            "https://api.github.com/repos/${DP_CONTENT_REPO}")
           if [ "$code" != "200" ]; then
-            echo "::error::Cannot read ${MC_CONTENT_REPO} (HTTP ${code}). Use a PAT with Contents:read, grant access to that repo (fine-grained), authorize SSO for MyConspect if required, then set MC_CONTENT_PAT on MyConspect/mc-app."
+            echo "::error::Cannot read ${DP_CONTENT_REPO} (HTTP ${code}). Use a PAT with Contents:read, grant access to that repo (fine-grained), authorize SSO for MyConspect if required, then set DP_CONTENT_PAT on MyConspect/dp-app."
             exit 1
           fi
         env:
-          MC_CONTENT_TOKEN: ${{ env.MC_CONTENT_TOKEN }}
+          DP_CONTENT_TOKEN: ${{ env.DP_CONTENT_TOKEN }}
       - uses: actions/checkout@v4
         with:
-          repository: ${{ env.MC_CONTENT_REPO }}
-          path: mc-content
-          token: ${{ secrets.MC_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
+          repository: ${{ env.DP_CONTENT_REPO }}
+          path: dp-content
+          token: ${{ secrets.DP_CONTENT_PAT || secrets.DP_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -57,7 +57,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
         env:
-          MYCONSPECT_NOTES_ROOT: ${{ github.workspace }}/mc-content
+          MYCONSPECT_NOTES_ROOT: ${{ github.workspace }}/dp-content
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -70,31 +70,31 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - name: Require mc-content token
+      - name: Require dp-content token
         run: |
-          if [ -z "${MC_CONTENT_TOKEN}" ]; then
-            echo "::error::Add repo secret MC_CONTENT_PAT (preferred) or RESOURCES_GIT_TOKEN with read access to ${MC_CONTENT_REPO}."
+          if [ -z "${DP_CONTENT_TOKEN}" ]; then
+            echo "::error::Add repo secret DP_CONTENT_PAT (preferred), DP_CONTENT_PAT, or RESOURCES_GIT_TOKEN with read access to ${DP_CONTENT_REPO}."
             exit 1
           fi
         env:
-          MC_CONTENT_TOKEN: ${{ secrets.MC_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
-      - name: Verify mc-content API access
+          DP_CONTENT_TOKEN: ${{ secrets.DP_CONTENT_PAT || secrets.DP_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
+      - name: Verify dp-content API access
         run: |
-          code=$(curl -sS -o /tmp/mc-content-repo.json -w "%{http_code}" \
-            -H "Authorization: Bearer ${MC_CONTENT_TOKEN}" \
+          code=$(curl -sS -o /tmp/dp-content-repo.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${DP_CONTENT_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${MC_CONTENT_REPO}")
+            "https://api.github.com/repos/${DP_CONTENT_REPO}")
           if [ "$code" != "200" ]; then
-            echo "::error::Cannot read ${MC_CONTENT_REPO} (HTTP ${code}). Fix MC_CONTENT_PAT / RESOURCES_GIT_TOKEN on MyConspect/mc-app."
+            echo "::error::Cannot read ${DP_CONTENT_REPO} (HTTP ${code}). Fix DP_CONTENT_PAT / DP_CONTENT_PAT / RESOURCES_GIT_TOKEN on MyConspect/dp-app."
             exit 1
           fi
         env:
-          MC_CONTENT_TOKEN: ${{ secrets.MC_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
+          DP_CONTENT_TOKEN: ${{ secrets.DP_CONTENT_PAT || secrets.DP_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
       - uses: actions/checkout@v4
         with:
-          repository: ${{ env.MC_CONTENT_REPO }}
-          path: mc-content
-          token: ${{ secrets.MC_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
+          repository: ${{ env.DP_CONTENT_REPO }}
+          path: dp-content
+          token: ${{ secrets.DP_CONTENT_PAT || secrets.DP_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
           persist-credentials: false
       - name: Require Vercel secrets
         run: |
@@ -140,7 +140,7 @@ jobs:
         run: |
           rm -rf resources
           mkdir -p resources
-          cp -R mc-content/en mc-content/ru resources/
+          cp -R dp-content/en dp-content/ru resources/
       - name: Pull Vercel environment
         continue-on-error: true
         id: vercel_pull

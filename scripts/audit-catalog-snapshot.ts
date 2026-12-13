@@ -1,6 +1,6 @@
 /**
  * Catalog snapshot vs cluster map vs track child counts.
- * Run: DEVPRIMER_NOTES_ROOT=../mc-content npx tsx scripts/audit-catalog-snapshot.ts
+ * Run: DEVPRIMER_NOTES_ROOT=../dp-content npx tsx scripts/audit-catalog-snapshot.ts
  */
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -100,7 +100,7 @@ function main() {
   for (const [key, basename] of Object.entries(CLUSTER_MARKDOWN_BASENAME)) {
     const path = join(notesRoot, "en", `${basename}.md`);
     if (!existsSync(path)) {
-      warnings.push(`missing mc-content file for ${key}: ${basename}.md`);
+      warnings.push(`missing dp-content file for ${key}: ${basename}.md`);
     }
   }
 

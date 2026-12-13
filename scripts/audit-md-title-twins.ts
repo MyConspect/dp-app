@@ -1,6 +1,6 @@
 /**
- * Cross-check mc-content H1 / Intro sections vs catalog snapshot twins.
- * Run: DEVPRIMER_NOTES_ROOT=../mc-content npx tsx scripts/audit-md-title-twins.ts
+ * Cross-check dp-content H1 / Intro sections vs catalog snapshot twins.
+ * Run: DEVPRIMER_NOTES_ROOT=../dp-content npx tsx scripts/audit-md-title-twins.ts
  */
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";

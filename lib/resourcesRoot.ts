@@ -20,7 +20,7 @@ function notesTreeLooksReady(root: string): boolean {
 
 /**
  * Study notes root: directory containing `en/` and `ru/` (or legacy flat `*.md`).
- * Default: `<app>/resources`. Dev: `DEVPRIMER_NOTES_ROOT=../mc-content`.
+ * Default: `<app>/resources`. Dev: `DEVPRIMER_NOTES_ROOT=../dp-content`.
  */
 export function notesRootFromEnv(): string | undefined {
   const next = process.env.DEVPRIMER_NOTES_ROOT?.trim();

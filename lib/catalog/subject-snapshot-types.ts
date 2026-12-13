@@ -5,7 +5,7 @@ export type ClusterSnapshot = {
   title: string;
   /** Nested under another cluster in the same subject (matches `main` navParentSlug). */
   navParentSlug?: string;
-  /** From mc-content `catalog/topic-bindings.json` when set. */
+  /** From dp-content `catalog/topic-bindings.json` when set. */
   markdownBasename?: string;
   /** When set, cluster hub uses sectioned layout (`sectionedHubHtml`). */
   hubLayout?: CatalogHubLayout;

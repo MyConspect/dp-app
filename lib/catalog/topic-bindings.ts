@@ -38,7 +38,7 @@ function loadTopicBindingsFile(): TopicBinding[] {
   }
 }
 
-/** Merge mc-content bindings onto the static subject snapshot (tree shape stays in mc-app). */
+/** Merge dp-content bindings onto the static subject snapshot (tree shape stays in dp-app). */
 export function applyTopicBindings(
   subjects: SubjectSnapshot[],
   bindings: TopicBinding[],
@@ -86,7 +86,7 @@ export function applyTopicBindings(
 
 let cachedSubjects: SubjectSnapshot[] | undefined;
 
-/** Subject tree for catalog build (snapshot + mc-content topic bindings). */
+/** Subject tree for catalog build (snapshot + dp-content topic bindings). */
 export function getSubjectSnapshot(): SubjectSnapshot[] {
   if (!cachedSubjects) {
     cachedSubjects = applyTopicBindings(

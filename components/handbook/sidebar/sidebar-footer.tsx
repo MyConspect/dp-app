@@ -7,7 +7,7 @@ import {
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { siteUpdatedDisplay } from "@/lib/site-updated";
 
-const GITHUB_URL = "https://github.com/DevPrimer/mc-app";
+const GITHUB_URL = "https://github.com/MyConspect/dp-app";
 const LINKEDIN_URL = "https://www.linkedin.com/in/radomir-radionov/";
 
 const iconLinkClass =
@@ -23,7 +23,7 @@ export function SidebarFooter() {
           <a
             href={GITHUB_URL}
             className={iconLinkClass}
-            aria-label="mc-app on GitHub"
+            aria-label="dp-app on GitHub"
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -1,6 +1,6 @@
 /**
- * Cross-check mc-content note links vs Phase-1 catalog href index.
- * Run: DEVPRIMER_NOTES_ROOT=../mc-content npm run audit:note-links
+ * Cross-check dp-content note links vs Phase-1 catalog href index.
+ * Run: DEVPRIMER_NOTES_ROOT=../dp-content npm run audit:note-links
  */
 import fs from "node:fs";
 import path from "node:path";

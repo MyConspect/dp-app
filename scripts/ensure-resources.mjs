@@ -101,7 +101,7 @@ if (!notesReady(notesRoot)) {
     `ensure-resources: missing study notes (expected ${path.join(notesRoot, "en", "*.md")})`,
   );
   console.error(
-    "Set RESOURCES_GIT_URL (+ RESOURCES_GIT_TOKEN for private repos) on Vercel, or checkout mc-content in CI.",
+    "Set RESOURCES_GIT_URL (+ RESOURCES_GIT_TOKEN for private repos) on Vercel, or checkout dp-content in CI.",
   );
   process.exit(1);
 }

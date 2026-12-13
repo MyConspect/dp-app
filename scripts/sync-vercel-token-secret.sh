@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-shot: store a classic Vercel token in GitHub Actions (MyConspect/mc-app).
+# One-shot: store a classic Vercel token in GitHub Actions (MyConspect/dp-app).
 # Create the token at https://vercel.com/account/tokens (not OAuth-only CLI login).
 #
 # Usage:
@@ -16,5 +16,5 @@ if ! command -v gh >/dev/null 2>&1; then
   exit 1
 fi
 
-gh secret set VERCEL_TOKEN --repo MyConspect/mc-app --body "$VERCEL_CLASSIC_TOKEN"
-echo "Updated VERCEL_TOKEN on MyConspect/mc-app."
+gh secret set VERCEL_TOKEN --repo MyConspect/dp-app --body "$VERCEL_CLASSIC_TOKEN"
+echo "Updated VERCEL_TOKEN on MyConspect/dp-app."

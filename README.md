@@ -1,6 +1,6 @@
 # DevPrimer
 
-Browse-only developer study & interview handbook. Conspect markdown lives in `resources/en` and `resources/ru` (same basenames — see `.cursor/rules/locale-sync.mdc`) and is turned into static pages at build time. Edit notes in the separate **[mc-content](https://github.com/DevPrimer/mc-content)** repo (or a local `resources/` tree). This app repo gitignores `resources/`; Vercel and CI shallow-clone mc-content at build time (`scripts/ensure-resources.ts`).
+Browse-only developer study & interview handbook. Conspect markdown lives in `resources/en` and `resources/ru` (same basenames — see `.cursor/rules/locale-sync.mdc`) and is turned into static pages at build time. Edit notes in the separate **[dp-content](https://github.com/MyConspect/dp-content)** repo (or a local `resources/` tree). This app repo gitignores `resources/`; Vercel and CI shallow-clone dp-content at build time (`scripts/ensure-resources.ts`).
 
 Live site: [https://devprimer-host.vercel.app](https://devprimer-host.vercel.app) (Vercel project **devprimer**, team **MyConspect Host** — `myconspect-host`). Also [devprimer-myconspect-host.vercel.app](https://devprimer-myconspect-host.vercel.app) and [myconspect-nine.vercel.app](https://myconspect-nine.vercel.app). Plain [devprimer.vercel.app](https://devprimer.vercel.app) is a different project on another Vercel account. Legacy [myconspect.vercel.app](https://myconspect.vercel.app) is the old personal-team project.
 
@@ -54,31 +54,31 @@ Set `NEXT_PUBLIC_SITE_URL` (no trailing slash) for absolute sitemap and robots U
 
 ## CI/CD
 
-### Study notes on deploy (mc-app + [mc-content](https://github.com/DevPrimer/mc-content))
+### Study notes on deploy (dp-app + [dp-content](https://github.com/MyConspect/dp-content))
 
-Notes live in **mc-content** (`en/` + `ru/` at repo root, or the same under `resources/`). **GitHub Actions** shallow-clones `https://github.com/MyConspect/mc-content.git` during `check` / `deploy` (see `.github/workflows/ci.yml`). Set a read token on **MyConspect/mc-app**:
+Notes live in **dp-content** (`en/` + `ru/` at repo root, or the same under `resources/`). **GitHub Actions** shallow-clones `https://github.com/MyConspect/dp-content.git` during `check` / `deploy` (see `.github/workflows/ci.yml`). Set a read token on **MyConspect/dp-app**:
 
 | Secret / variable       | Required | Purpose                                                                                                   |
 | ----------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| `MC_CONTENT_PAT`        | Yes*     | PAT with **Contents: read** on **mc-content** (used by CI checkout).                                      |
-| `RESOURCES_GIT_TOKEN`   | Fallback | Same as `MC_CONTENT_PAT` if you already use this name; CI accepts either secret.                         |
-| `MC_CONTENT_DEPLOY_KEY` | Optional | Read-only deploy key (SSH) for Vercel/local clone scripts — **not** wired in `ci.yml` today.               |
+| `DP_CONTENT_PAT`        | Yes*     | PAT with **Contents: read** on **dp-content** (used by CI checkout).                                      |
+| `RESOURCES_GIT_TOKEN`   | Fallback | Same as `DP_CONTENT_PAT` if you already use this name; CI accepts either secret.                         |
+| `DP_CONTENT_DEPLOY_KEY` | Optional | Read-only deploy key (SSH) for Vercel/local clone scripts — **not** wired in `ci.yml` today.               |
 | `RESOURCES_GIT_REF`     | No       | Branch or tag (default `main`). Optional repo secret.                                                     |
 
-\*Fine-grained PAT: select **MyConspect/mc-content**, **Contents: read**; authorize **SSO** for MyConspect if your org requires it. Classic PAT: `repo` scope. The bot user must have read access to **mc-content**.
+\*Fine-grained PAT: select **MyConspect/dp-content**, **Contents: read**; authorize **SSO** for MyConspect if your org requires it. Classic PAT: `repo` scope. The bot user must have read access to **dp-content**.
 
 ```bash
-gh secret set MC_CONTENT_PAT --repo MyConspect/mc-app
+gh secret set DP_CONTENT_PAT --repo MyConspect/dp-app
 # paste PAT at prompt
 ```
 
-Fork PRs cannot use repository secrets — push a branch on **MyConspect/mc-app** instead of opening a PR from a fork.
+Fork PRs cannot use repository secrets — push a branch on **MyConspect/dp-app** instead of opening a PR from a fork.
 
 On [Vercel](https://vercel.com/docs/projects/environment-variables) (Production + Preview), set `RESOURCES_GIT_URL`, and `RESOURCES_GIT_TOKEN` if the notes repo is private:
 
 | Variable              | Required | Purpose                                                              |
 | --------------------- | -------- | -------------------------------------------------------------------- |
-| `RESOURCES_GIT_URL`   | Yes      | HTTPS clone URL, e.g. `https://github.com/DevPrimer/mc-content.git` |
+| `RESOURCES_GIT_URL`   | Yes      | HTTPS clone URL, e.g. `https://github.com/MyConspect/dp-content.git` |
 | `RESOURCES_GIT_TOKEN` | No       | PAT with repo read access                                            |
 | `RESOURCES_GIT_REF`   | No       | Branch or tag (default `main`)                                       |
 
@@ -90,13 +90,13 @@ Production should ship to the **[devprimer](https://vercel.com/myconspect-host/d
 
 **One-time setup on Vercel**
 
-1. [myconspect-host](https://vercel.com/myconspect-host) → project **devprimer** → **Connect Git Repository** → **`MyConspect/mc-app`**, production branch **`main`**.
-2. GitHub → **MyConspect** org → **GitHub Apps** → **Vercel** → grant access to **mc-app**.
+1. [myconspect-host](https://vercel.com/myconspect-host) → project **devprimer** → **Connect Git Repository** → **`MyConspect/dp-app`**, production branch **`main`**.
+2. GitHub → **MyConspect** org → **GitHub Apps** → **Vercel** → grant access to **dp-app**.
 3. Copy **Team ID**: [Team Settings → General](https://vercel.com/myconspect-host/~/settings) (starts with `team_`).
 4. Copy **Project ID**: [Project Settings → General](https://vercel.com/myconspect-host/devprimer/settings) (starts with `prj_`).
-5. **Environment variables** on that project (Production + Preview): `RESOURCES_GIT_URL` = `https://github.com/MyConspect/mc-content.git`, plus `RESOURCES_GIT_TOKEN` if the repo is private. Optionally `NEXT_PUBLIC_SITE_URL` = `https://devprimer-host.vercel.app` (no trailing slash).
+5. **Environment variables** on that project (Production + Preview): `RESOURCES_GIT_URL` = `https://github.com/MyConspect/dp-content.git`, plus `RESOURCES_GIT_TOKEN` if the repo is private. Optionally `NEXT_PUBLIC_SITE_URL` = `https://devprimer-host.vercel.app` (no trailing slash).
 
-**GitHub Actions secrets** on **MyConspect/mc-app** (`.github/workflows/ci.yml` `deploy` job on push to `main`):
+**GitHub Actions secrets** on **MyConspect/dp-app** (`.github/workflows/ci.yml` `deploy` job on push to `main`):
 
 | Secret              | Required | Purpose                                                                      |
 | ------------------- | -------- | ---------------------------------------------------------------------------- |
@@ -105,9 +105,9 @@ Production should ship to the **[devprimer](https://vercel.com/myconspect-host/d
 | `VERCEL_PROJECT_ID` | Yes      | Project ID from step 4 (`prj_…`)                                             |
 
 ```bash
-gh secret set VERCEL_TOKEN --repo MyConspect/mc-app
-gh secret set VERCEL_ORG_ID --repo MyConspect/mc-app
-gh secret set VERCEL_PROJECT_ID --repo MyConspect/mc-app
+gh secret set VERCEL_TOKEN --repo MyConspect/dp-app
+gh secret set VERCEL_ORG_ID --repo MyConspect/dp-app
+gh secret set VERCEL_PROJECT_ID --repo MyConspect/dp-app
 ```
 
 **MyConspect Host** IDs (Dec 2026): `VERCEL_ORG_ID` = `team_Ia5xRRpqRlz8CSpumoyU8AGO`, `VERCEL_PROJECT_ID` = `prj_Z8dVkHjDkoZc89KIOoc4E2Gq78Lw`. Legacy `team_rQid9ofaphV3xSDDgz4HNRBa` / `prj_l3xAcgdWkUfVoouKCs0zd1ZLNARW` were the old personal-team project.
@@ -116,10 +116,10 @@ After `check` passes on a push to `main`, the workflow runs `vercel build --prod
 
 `prebuild` / `predev` run `tsx scripts/ensure-resources.ts`: if `resources/en/` already has markdown (your machine), nothing is downloaded; otherwise the script shallow-clones the notes repo.
 
-### Content-only updates (mc-content without mc-app code changes)
+### Content-only updates (dp-content without dp-app code changes)
 
-1. Push to **[mc-content](https://github.com/MyConspect/mc-content)** `main` (or the branch in `RESOURCES_GIT_REF`).
-2. Redeploy **mc-app** (push an empty commit, merge to `main`, or redeploy in Vercel). CI resolves the notes commit SHA and caches `resources/` + `public/search-index/` under that SHA.
+1. Push to **[dp-content](https://github.com/MyConspect/dp-content)** `main` (or the branch in `RESOURCES_GIT_REF`).
+2. Redeploy **dp-app** (push an empty commit, merge to `main`, or redeploy in Vercel). CI resolves the notes commit SHA and caches `resources/` + `public/search-index/` under that SHA.
 3. **Prebuild is incremental:** only tracks whose markdown files changed get a new `public/search-index/<locale>/<track>.json`. Unchanged tracks are reused. `ensure-resources` skips re-cloning when the cached tree already matches `CONTENT_REVISION`. Sidebar outline audit skips when nothing changed.
 
 `next build` still compiles every static route — that is required for the current static handbook. Parser output per page is cached in-process by file mtime during the build.
@@ -131,7 +131,7 @@ GitHub Actions:
 - `.github/workflows/ci.yml` — `npm ci`, lint, tests, `check-order`, production build, Cypress sidebar E2E on push and PRs to `main` / `dev`; on **push to `main`**, deploys production to Vercel after `check` (needs `VERCEL_*` secrets below)
 - `.github/workflows/check-conspect.yml` — scheduled source URL audit (same secrets)
 
-Optional [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github) previews: PRs to **`MyConspect/mc-app`** can get preview URLs once Git is connected. **`vercel.json`** disables Git deploys except on **`main`** to reduce duplicate production builds while the **`deploy`** job is enabled.
+Optional [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github) previews: PRs to **`MyConspect/dp-app`** can get preview URLs once Git is connected. **`vercel.json`** disables Git deploys except on **`main`** to reduce duplicate production builds while the **`deploy`** job is enabled.
 
 ### Production not updating after pushes to `main`
 
@@ -139,8 +139,8 @@ Optional [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-gith
 
 **Checks:**
 
-1. `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID` on **MyConspect/mc-app** must match **myconspect-host**, not the old team/project.
-2. Vercel → **myconspect** → **Settings → Git** — repository **`MyConspect/mc-app`**, branch **`main`**.
+1. `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID` on **MyConspect/dp-app** must match **myconspect-host**, not the old team/project.
+2. Vercel → **myconspect** → **Settings → Git** — repository **`MyConspect/dp-app`**, branch **`main`**.
 3. Re-run the **`deploy`** workflow job or push an empty commit after fixing secrets.
 
 **Reliable path today:** the **`deploy`** job on `main` (needs all three `VERCEL_*` secrets). It uses **`vercel deploy --prebuilt --prod --archive=tgz`** (required on Hobby).

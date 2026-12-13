@@ -3,7 +3,7 @@
 # Requires: gh auth login, valid ~/.vercel auth.json (vercel login).
 set -euo pipefail
 
-REPO="${GITHUB_REPOSITORY:-MyConspect/mc-app}"
+REPO="${GITHUB_REPOSITORY:-MyConspect/dp-app}"
 ORG_ID="team_Ia5xRRpqRlz8CSpumoyU8AGO"
 PROJECT_ID="prj_Z8dVkHjDkoZc89KIOoc4E2Gq78Lw"
 AUTH_JSON="${VERCEL_AUTH_JSON:-$HOME/Library/Application Support/com.vercel.cli/auth.json}"

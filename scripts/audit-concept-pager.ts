@@ -1,6 +1,6 @@
 /**
  * Policy A (sibling group) golden checks for concept title-bar pager.
- * Run: DEVPRIMER_NOTES_ROOT=../mc-content npm run audit:concept-pager
+ * Run: DEVPRIMER_NOTES_ROOT=../dp-content npm run audit:concept-pager
  */
 import { conceptPagerNeighbors } from "../lib/nav/concept-pager";
 import { getHandbookNav } from "../lib/nav/build-nav-for-locale";
@@ -64,7 +64,7 @@ function main(): void {
 
   if (Object.values(hrefByConcept).some((h) => !h)) {
     console.error(
-      "FAIL: could not resolve Variables topic concepts (need mc-content)",
+      "FAIL: could not resolve Variables topic concepts (need dp-content)",
     );
     process.exit(1);
   }

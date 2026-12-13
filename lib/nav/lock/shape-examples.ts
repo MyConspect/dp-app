@@ -5,7 +5,7 @@ import type { NavNode, SearchHit } from "./example-production-pipeline";
  *
  * ## Production (3 steps)
  *
- * 1. **Parse** mc-content → concepts + plain text for search.
+ * 1. **Parse** dp-content → concepts + plain text for search.
  * 2. **Catalog** → typed tracks, subjects, pathname slugs.
  * 3. **Build** nav tree + search index; **runtime** = pathname match only (no hash). **Full-trail** `href`s only.
  *
@@ -18,7 +18,7 @@ import type { NavNode, SearchHit } from "./example-production-pipeline";
  * 1. Kinds + flat parentId (see sidebar-test-data.ts)
  *
  * + Clear UI rules per kind; easy flat list for tests.
- * − Manual parentId; duplicates catalog + mc-content.
+ * − Manual parentId; duplicates catalog + dp-content.
  */
 
 // --- 1. Kinds + flat parentId ---
@@ -144,7 +144,7 @@ export const EXAMPLE_NESTED_TREE: TreeNode = {
 /**
  * 4. Catalog + parse merge (production **builder**)
  *
- * + mc-content → parse; catalog → slugs/order; one pipeline at build time.
+ * + dp-content → parse; catalog → slugs/order; one pipeline at build time.
  * + Also emits search corpus (same hrefs as nav).
  * − Builder encodes hub/group rules once in `lib/nav`.
  */
