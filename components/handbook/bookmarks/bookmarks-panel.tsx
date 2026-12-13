@@ -2,22 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { SidebarChevron } from "@/components/assets/icons/sidebar-chevron";
 import {
-  bookmarksInSection,
-  clearBookmarksInSection,
+  rowLabelClass,
+  rowShellClass,
+  sidebarRowStyle,
+} from "@/components/handbook/sidebar/sidebar-row-model";
+import {
+  clearAllBookmarks,
   getServerBookmarks,
   readBookmarks,
   subscribeBookmarks,
 } from "@/lib/nav/bookmarks";
-import { sectionFromPathname } from "@/lib/nav/section";
 
-function headerShellClass(highlighted: boolean): string {
+const BOOKMARK_CHILD_STEP = 2;
+
+const bookmarkLabelClass =
+  "min-w-0 flex-1 text-base leading-snug font-normal text-foreground";
+
+function toolbarHeaderShellClass(pathHighlight: boolean): string {
   const base =
-    "group flex min-h-[32px] w-full items-center justify-between gap-1.5 rounded-md px-2 py-1 text-left text-sm font-medium transition-colors";
-  return highlighted
-    ? `${base} bg-sidebar-path text-foreground`
-    : `${base} text-muted-foreground hover:bg-sidebar-path/80`;
+    "flex min-w-0 items-center gap-0.5 rounded-md transition-colors";
+  return pathHighlight
+    ? `${base} bg-sidebar-path`
+    : `${base} bg-surface hover:bg-zinc-100 dark:hover:bg-zinc-800/90`;
 }
 
 function IconTrash() {
@@ -41,9 +50,8 @@ function IconTrash() {
   );
 }
 
-export function BookmarksPanel() {
+export function BookmarksPanel({ toolbar = false }: { toolbar?: boolean }) {
   const pathname = usePathname();
-  const section = sectionFromPathname(pathname);
   const [open, setOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
 
@@ -53,12 +61,8 @@ export function BookmarksPanel() {
     getServerBookmarks,
   );
 
-  const bookmarks = useMemo(
-    () => bookmarksInSection(allBookmarks, section),
-    [allBookmarks, section],
-  );
-
-  const hasActive = bookmarks.some((bookmark) => bookmark.href === pathname);
+  const hasActive = allBookmarks.some((bookmark) => bookmark.href === pathname);
+  const pathHighlight = hasActive || open;
 
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
@@ -67,73 +71,91 @@ export function BookmarksPanel() {
     }
   }
 
-  if (bookmarks.length === 0) {
+  if (allBookmarks.length === 0) {
     return null;
   }
 
-  const onClearSection = () => {
-    if (
-      window.confirm(
-        `Remove all ${section === "conspect" ? "Conspect" : "Interviews"} bookmarks?`,
-      )
-    ) {
-      clearBookmarksInSection(section);
+  const onClearAll = () => {
+    if (window.confirm("Remove all bookmarks?")) {
+      clearAllBookmarks();
       setOpen(false);
     }
   };
 
+  const headerShell = toolbar
+    ? toolbarHeaderShellClass(pathHighlight)
+    : rowShellClass(pathHighlight, false, 0, 1);
+  const headerStyle = toolbar ? undefined : sidebarRowStyle(0, false, undefined);
+  const childVisualStep = Math.max(0, BOOKMARK_CHILD_STEP - 1);
+  const childLabelClass = rowLabelClass(BOOKMARK_CHILD_STEP);
+
   return (
-    <section className="pb-1" aria-label="Bookmarks">
-      <div className={headerShellClass(hasActive || open)}>
+    <section
+      aria-label="Bookmarks"
+      className={[
+        "handbook-bookmarks-root min-w-0",
+        toolbar ? "handbook-bookmarks-root--toolbar" : "",
+      ].join(" ")}
+    >
+      <div
+        className={[
+          headerShell,
+          "handbook-bookmarks-header group w-full min-h-[var(--handbook-sidebar-section-switcher-height)] justify-between pr-2",
+        ].join(" ")}
+        style={headerStyle}
+      >
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((current) => !current)}
-          className="min-w-0 flex-1 text-left"
+          className="handbook-bookmarks-header-toggle flex min-w-0 flex-1 items-start gap-0.5 text-left"
         >
-          Bookmarks
+          <span className="handbook-bookmarks-chevron mt-0.5 inline-flex w-4 shrink-0 items-center justify-center pl-0.5">
+            <SidebarChevron className="-translate-y-px" open={open} />
+          </span>
+          <span className={[bookmarkLabelClass, "break-words"].join(" ")}>
+            Bookmarks
+          </span>
         </button>
-        <div className="relative size-6 shrink-0">
+        <div className="handbook-bookmarks-count relative mt-0.5 size-6 shrink-0">
           <span
             aria-hidden
-            className="absolute inset-0 flex items-center justify-center text-[11px] font-medium tabular-nums text-muted-foreground transition-opacity group-hover:opacity-0"
+            className="absolute inset-0 flex items-center justify-center text-sm font-normal tabular-nums text-muted-foreground transition-opacity group-hover:opacity-0"
           >
-            {bookmarks.length}
+            {allBookmarks.length}
           </span>
           <button
             type="button"
             className="pointer-events-none absolute inset-0 inline-flex items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 hover:bg-zinc-100 hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/60 dark:hover:bg-zinc-800"
-            aria-label="Clear all bookmarks in this section"
-            onClick={onClearSection}
+            aria-label="Clear all bookmarks"
+            onClick={onClearAll}
           >
             <IconTrash />
           </button>
         </div>
       </div>
       {open ? (
-        <div className="mt-1.5 ml-1.5">
-          <ul className="flex flex-col gap-0.5 border-l-2 border-yellow-200 pl-2 dark:border-yellow-800">
-            {bookmarks.map((bookmark) => {
-              const active = bookmark.href === pathname;
-              return (
-                <li key={bookmark.href}>
-                  <Link
-                    href={bookmark.href}
-                    aria-current={active ? "page" : undefined}
-                    className={[
-                      "block min-w-0 rounded-md py-1.5 pl-1 text-sm leading-snug transition-colors",
-                      active
-                        ? "bg-sidebar-path font-medium text-foreground"
-                        : "font-normal text-foreground/90 hover:bg-sidebar-path/80",
-                    ].join(" ")}
-                  >
-                    <span className="line-clamp-2">{bookmark.title}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <ul className="handbook-bookmarks-list flex flex-col gap-0">
+          {allBookmarks.map((bookmark) => {
+            const active = bookmark.href === pathname;
+            return (
+              <li key={bookmark.href}>
+                <Link
+                  href={bookmark.href}
+                  aria-current={active ? "page" : undefined}
+                  className={[
+                    rowShellClass(active, false, 0, 1),
+                    childLabelClass,
+                    "line-clamp-2 break-words pr-2",
+                  ].join(" ")}
+                  style={sidebarRowStyle(childVisualStep, false, undefined)}
+                >
+                  {bookmark.title}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       ) : null}
     </section>
   );

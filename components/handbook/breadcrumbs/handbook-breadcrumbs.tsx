@@ -17,39 +17,48 @@ export function HandbookBreadcrumbs() {
   if (pathname === "/" || chain.length === 0) return null;
 
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className="handbook-breadcrumbs min-w-0 w-full overflow-x-auto overscroll-x-contain"
+    <div
+      className={[
+        "pointer-events-none relative z-0 flex h-[var(--handbook-breadcrumb-bar-height)] min-w-0 shrink-0 items-center border-b border-border py-1",
+        "px-3 md:px-[18px]",
+      ].join(" ")}
     >
-      <ol className="flex w-max max-w-none flex-nowrap items-center gap-x-1 whitespace-nowrap text-xs font-medium leading-none md:gap-x-1.5 md:text-sm">
-        {chain.map((row, index) => {
-          const isLast = index === chain.length - 1;
-          return (
-            <li
-              key={row.id}
-              className="inline-flex shrink-0 items-center gap-x-1.5 whitespace-nowrap"
-            >
-              {index > 0 ? (
-                <span aria-hidden className="text-muted-foreground">
-                  /
-                </span>
-              ) : null}
-              {isLast ? (
-                <span className="text-foreground" aria-current="page">
-                  {row.label}
-                </span>
-              ) : (
-                <Link
-                  href={row.href}
-                  className="text-muted-foreground transition-colors hover:text-foreground"
+      <div className="pointer-events-auto min-w-0">
+        <nav
+          aria-label="Breadcrumb"
+          className="handbook-breadcrumbs min-w-0 w-full overflow-x-auto overscroll-x-contain"
+        >
+          <ol className="flex w-max max-w-none flex-nowrap items-center gap-x-1 whitespace-nowrap text-xs font-medium leading-none md:gap-x-1.5 md:text-sm">
+            {chain.map((row, index) => {
+              const isLast = index === chain.length - 1;
+              return (
+                <li
+                  key={row.id}
+                  className="inline-flex shrink-0 items-center gap-x-1.5 whitespace-nowrap"
                 >
-                  {row.label}
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
+                  {index > 0 ? (
+                    <span aria-hidden className="text-muted-foreground">
+                      /
+                    </span>
+                  ) : null}
+                  {isLast ? (
+                    <span className="text-foreground" aria-current="page">
+                      {row.label}
+                    </span>
+                  ) : (
+                    <Link
+                      href={row.href}
+                      className="text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {row.label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      </div>
+    </div>
   );
 }

@@ -5,8 +5,16 @@ import { usePathname } from "next/navigation";
 import { sectionFromPathname, sectionHubHref } from "@/lib/nav/section";
 import type { HandbookSection } from "@/lib/nav/types";
 
-const TABS: { section: HandbookSection; label: string; href: string }[] = [
-  { section: "conspect", label: "Conspect", href: sectionHubHref("conspect") },
+const TABS: {
+  section: HandbookSection;
+  label: string;
+  href: string;
+}[] = [
+  {
+    section: "conspect",
+    label: "Conspect",
+    href: sectionHubHref("conspect"),
+  },
   {
     section: "interviews",
     label: "Interviews",
@@ -14,13 +22,16 @@ const TABS: { section: HandbookSection; label: string; href: string }[] = [
   },
 ];
 
-export function SidebarSectionSwitcher() {
+export function SidebarSectionSwitcher({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
   const active = sectionFromPathname(pathname);
 
   return (
     <div
-      className="flex h-full w-full rounded-lg bg-surface-muted p-0.5"
+      className={[
+        "handbook-sidebar-section-switcher-control flex h-full w-full rounded-lg bg-surface-muted p-0.5",
+        compact ? "handbook-sidebar-section-switcher-control--compact" : "",
+      ].join(" ")}
       role="tablist"
       aria-label="Handbook section"
     >
@@ -33,9 +44,9 @@ export function SidebarSectionSwitcher() {
             role="tab"
             aria-selected={selected}
             className={[
-              "flex flex-1 items-center justify-center rounded-md text-sm font-medium transition-colors",
+              "handbook-sidebar-section-switcher-tab flex flex-1 items-center justify-center rounded-md text-sm font-medium transition-colors",
               selected
-                ? "bg-segment-active text-foreground shadow-sm dark:shadow-none"
+                ? "bg-sidebar-path text-foreground"
                 : "text-muted-foreground hover:text-foreground",
             ].join(" ")}
           >

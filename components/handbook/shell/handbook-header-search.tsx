@@ -87,7 +87,7 @@ export function HandbookHeaderSearch() {
           spellCheck={false}
           placeholder={placeholder}
           className={[
-            "h-8 w-full appearance-none rounded-md border border-border bg-surface-muted py-1 pl-8 text-[13px] text-foreground outline-none md:h-9 md:rounded-lg md:py-1.5 md:pl-9 md:text-sm",
+            "h-8 w-full appearance-none rounded-md border border-border bg-surface py-1 pl-8 text-[13px] text-foreground outline-none md:h-9 md:rounded-lg md:py-1.5 md:pl-9 md:text-sm",
             "placeholder:text-muted-foreground focus:border-zinc-400 focus:bg-surface dark:focus:border-zinc-500",
             inputPaddingRight,
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
