@@ -8,6 +8,7 @@ export const HUB_BASENAME_ALIASES: Record<string, string> = {
   "4_react": "4_react_core",
   "4_nextjs": "4_nextjs_core",
   "4_vue": "4_vue_core",
+  "4_nuxt": "4_nuxt_core",
   "4_angular": "4_angular_core",
   "5_ts": "5_ts_basics",
   "5_ts_core": "5_ts_basics",

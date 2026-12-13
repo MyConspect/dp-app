@@ -28,10 +28,21 @@ export function HandbookSidebarAside({
       className={`flex h-full min-h-0 shrink-0 flex-col overflow-hidden border-border bg-surface font-sans ${layoutClass} ${className}`.trim()}
     >
       <div className="handbook-sidebar-chrome flex shrink-0 flex-col gap-2 border-b border-border px-3 py-[var(--handbook-sidebar-chrome-pad-y)]">
-        <div className="handbook-sidebar-section-switcher h-[var(--handbook-sidebar-section-switcher-height)]">
-          <SidebarSectionSwitcher />
-        </div>
-        <BookmarksPanel />
+        {layout === "mobile" ? (
+          <>
+            <BookmarksPanel toolbar />
+            <div className="handbook-sidebar-section-switcher h-[var(--handbook-sidebar-section-switcher-height)]">
+              <SidebarSectionSwitcher compact />
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="handbook-sidebar-section-switcher h-[var(--handbook-sidebar-section-switcher-height)]">
+              <SidebarSectionSwitcher />
+            </div>
+            <BookmarksPanel />
+          </>
+        )}
       </div>
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <Sidebar />

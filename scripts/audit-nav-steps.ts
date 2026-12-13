@@ -8,6 +8,8 @@ import { buildSidebarFromCatalog } from "../lib/nav/build-from-catalog";
 import { SIDEBAR_TEST_NODES } from "../lib/nav/lock/sidebar-test-data";
 import { loadTopicNavSlice } from "../lib/parse/load-nav-slice";
 
+const MAX_SIDEBAR_STEP = 5;
+
 type Report = {
   pass: boolean;
   catalogNodes: number;
@@ -112,7 +114,9 @@ function main() {
       missingParent.push(`${row.id}: missing parent ${row.parentId}`);
       continue;
     }
-    if (row.step !== parent.step + 1) {
+    const clampedDepthLeaf =
+      parent.step === MAX_SIDEBAR_STEP && row.step === MAX_SIDEBAR_STEP;
+    if (row.step !== parent.step + 1 && !clampedDepthLeaf) {
       stepViolations.push(
         `${row.id} step ${row.step} but parent ${row.parentId} step ${parent.step}`,
       );

@@ -138,17 +138,8 @@ export function HandbookShellMain({ children }: { children: React.ReactNode }) {
       </div>
 
       <main className="relative z-0 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <div
-          className={[
-            "pointer-events-none relative z-0 flex h-[46px] min-w-0 shrink-0 items-center border-b border-border py-1.5",
-            "px-[18px]",
-          ].join(" ")}
-        >
-          <div className="pointer-events-auto min-w-0">
-            <HandbookBreadcrumbs />
-          </div>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-[18px]">
+        <HandbookBreadcrumbs />
+        <div className="handbook-main-scroll min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto p-3 md:p-[18px]">
           {children}
         </div>
       </main>

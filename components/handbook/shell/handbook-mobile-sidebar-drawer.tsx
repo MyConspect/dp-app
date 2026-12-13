@@ -36,17 +36,18 @@ export function HandbookMobileSidebarDrawer() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, closeSidebar]);
 
-  if (!open) {
-    return <CloseSidebarOnLeafNavigate />;
-  }
-
   return (
     <>
       <CloseSidebarOnLeafNavigate />
       <div
-        className="fixed inset-x-0 bottom-0 top-[56px] z-40 bg-surface md:hidden"
+        className={[
+          "fixed inset-x-0 bottom-0 top-[var(--handbook-header-height)] z-40 bg-surface md:hidden",
+          open ? "" : "hidden",
+        ].join(" ")}
         role="dialog"
-        aria-modal="true"
+        aria-modal={open}
+        aria-hidden={!open}
+        inert={!open ? true : undefined}
         aria-label="Navigation"
       >
         <HandbookSidebarAside

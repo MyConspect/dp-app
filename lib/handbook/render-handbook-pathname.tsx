@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ConceptDetailArticle } from "@/components/handbook/concept-detail-article";
+import { HandbookSectionedHubPage } from "@/components/handbook/handbook-sectioned-hub-page";
 import {
   getHandbookConceptPage,
   getHandbookPageHtml,
@@ -7,6 +8,7 @@ import {
 import { DEFAULT_CONTENT_LOCALE } from "@/lib/i18n/locales";
 import { conceptPagerNeighbors } from "@/lib/nav/concept-pager";
 import { getHandbookNav } from "@/lib/nav/build-nav-for-locale";
+import { findRowByHref } from "@/lib/nav/sidebar-index";
 
 /** Render a handbook leaf or hub for a locale-less pathname (e.g. `/conspect`). */
 export async function renderHandbookPathname(pathname: string) {
@@ -35,8 +37,12 @@ export async function renderHandbookPathname(pathname: string) {
   }
 
   const html = (await getHandbookPageHtml(pathname, locale)) ?? "";
+  const hubRow = findRowByHref(nav.rows, pathname);
+  const sectionedHub = hubRow?.hubLayout === "sectioned";
 
-  return (
-    <div className="handbook-page" dangerouslySetInnerHTML={{ __html: html }} />
-  );
+  if (sectionedHub) {
+    return <HandbookSectionedHubPage html={html} />;
+  }
+
+  return <div className="handbook-page" dangerouslySetInnerHTML={{ __html: html }} />;
 }

@@ -56,13 +56,23 @@ Set `NEXT_PUBLIC_SITE_URL` (no trailing slash) for absolute sitemap and robots U
 
 ### Study notes on deploy (mc-app + [mc-content](https://github.com/DevPrimer/mc-content))
 
-Notes live in **mc-content** (`en/` + `ru/` at repo root, or the same under `resources/`). **GitHub Actions** uses the canonical URL `https://github.com/DevPrimer/mc-content.git` (or SSH when a deploy key is configured). Set **one** auth method on **DevPrimer/mc-app**:
+Notes live in **mc-content** (`en/` + `ru/` at repo root, or the same under `resources/`). **GitHub Actions** shallow-clones `https://github.com/MyConspect/mc-content.git` during `check` / `deploy` (see `.github/workflows/ci.yml`). Set a read token on **MyConspect/mc-app**:
 
 | Secret / variable       | Required | Purpose                                                                                                   |
 | ----------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| `MC_CONTENT_DEPLOY_KEY` | Optional | Read-only deploy key (SSH) if your org allows deploy keys on **mc-content**; otherwise use the PAT below. |
-| `RESOURCES_GIT_TOKEN`   | Fallback | PAT with **Contents: read** on `mc-content` (HTTPS).                                                      |
+| `MC_CONTENT_PAT`        | Yes*     | PAT with **Contents: read** on **mc-content** (used by CI checkout).                                      |
+| `RESOURCES_GIT_TOKEN`   | Fallback | Same as `MC_CONTENT_PAT` if you already use this name; CI accepts either secret.                         |
+| `MC_CONTENT_DEPLOY_KEY` | Optional | Read-only deploy key (SSH) for Vercel/local clone scripts — **not** wired in `ci.yml` today.               |
 | `RESOURCES_GIT_REF`     | No       | Branch or tag (default `main`). Optional repo secret.                                                     |
+
+\*Fine-grained PAT: select **MyConspect/mc-content**, **Contents: read**; authorize **SSO** for MyConspect if your org requires it. Classic PAT: `repo` scope. The bot user must have read access to **mc-content**.
+
+```bash
+gh secret set MC_CONTENT_PAT --repo MyConspect/mc-app
+# paste PAT at prompt
+```
+
+Fork PRs cannot use repository secrets — push a branch on **MyConspect/mc-app** instead of opening a PR from a fork.
 
 On [Vercel](https://vercel.com/docs/projects/environment-variables) (Production + Preview), set `RESOURCES_GIT_URL`, and `RESOURCES_GIT_TOKEN` if the notes repo is private:
 

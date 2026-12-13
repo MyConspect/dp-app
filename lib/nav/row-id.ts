@@ -12,3 +12,8 @@ export function parseConceptRowId(
 export function isConceptRowId(rowId: string): boolean {
   return parseConceptRowId(rowId) !== null;
 }
+
+/** Step-1 handbook tracks (Conspect + Interviews) — always keep a track hub page. */
+export function isTrackSidebarRowId(rowId: string): boolean {
+  return rowId.startsWith("int-track-") || rowId.startsWith("track-");
+}

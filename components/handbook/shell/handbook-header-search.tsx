@@ -10,7 +10,7 @@ function IconSearch() {
     <svg
       aria-hidden
       viewBox="0 0 24 24"
-      className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+      className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground md:left-3 md:size-4"
     >
       <circle
         cx="11"
@@ -87,7 +87,7 @@ export function HandbookHeaderSearch() {
           spellCheck={false}
           placeholder={placeholder}
           className={[
-            "h-9 w-full appearance-none rounded-lg border border-border bg-surface-muted py-1.5 pl-9 text-sm text-foreground outline-none",
+            "h-8 w-full appearance-none rounded-md border border-border bg-surface py-1 pl-8 text-[13px] text-foreground outline-none md:h-9 md:rounded-lg md:py-1.5 md:pl-9 md:text-sm",
             "placeholder:text-muted-foreground focus:border-zinc-400 focus:bg-surface dark:focus:border-zinc-500",
             inputPaddingRight,
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",

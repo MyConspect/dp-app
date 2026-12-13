@@ -43,6 +43,21 @@ for (const subject of subjectSnapshot) {
 }
 
 const childIndex = buildChildrenIndex(nav.rows);
+
+function subtreeHasConcept(
+  parentRowId: string,
+): boolean {
+  for (const kid of sidebarChildrenIndexed(childIndex, parentRowId)) {
+    if (isConceptRowId(kid.id)) {
+      return true;
+    }
+    if (subtreeHasConcept(kid.id)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 for (const node of PHASE1_CATALOG) {
   if (!node.markdownBasename || !node.id.startsWith("subj:")) {
     continue;
@@ -51,9 +66,7 @@ for (const node of PHASE1_CATALOG) {
   if (!row) {
     continue;
   }
-  const kids = sidebarChildrenIndexed(childIndex, row.id);
-  const hasConceptChild = kids.some((k) => isConceptRowId(k.id));
-  if (!hasConceptChild) {
+  if (!subtreeHasConcept(row.id)) {
     failures.push(`subject markdown but no concepts: ${row.href}`);
   }
 }

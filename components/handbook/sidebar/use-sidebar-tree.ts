@@ -74,11 +74,11 @@ export function useSidebarTree(): SidebarTreeModel {
   );
 
   const [expandedIds, setExpandedIds] = useState(() => pathExpandedIds);
-  const [trackedPathExpandedKey, setTrackedPathExpandedKey] =
+  const [prevPathExpandedKey, setPrevPathExpandedKey] =
     useState(pathExpandedKey);
 
-  if (pathExpandedKey !== trackedPathExpandedKey) {
-    setTrackedPathExpandedKey(pathExpandedKey);
+  if (pathExpandedKey !== prevPathExpandedKey) {
+    setPrevPathExpandedKey(pathExpandedKey);
     setExpandedIds(pathExpandedIds);
   }
 
