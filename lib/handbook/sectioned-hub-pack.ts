@@ -17,7 +17,7 @@ const MAX_CLIP_FIX_ROUNDS = 800;
 const LEGACY_BAND_CLASS = "handbook-hub-band";
 
 export function collectHubWrapUnits(article: HTMLElement): HTMLElement[] {
-  const packed = article.querySelectorAll(
+  const packed = article.querySelectorAll<HTMLElement>(
     `.${PART_CLASS} .handbook-hub-wrap-unit, .${LEGACY_BAND_CLASS} .handbook-hub-wrap-unit`,
   );
   if (packed.length > 0) {
