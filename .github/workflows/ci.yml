@@ -148,17 +148,11 @@ jobs:
           if [ "${{ steps.vercel_pull.outcome }}" != "success" ]; then
             echo "::warning::vercel pull failed; continuing with linked project + bundled resources only"
           fi
-      - name: Build for production
+      - name: Deploy to production
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           MYCONSPECT_NOTES_ROOT: ""
           DEVPRIMER_NOTES_ROOT: ""
-        run: vercel build --prod --token="$VERCEL_TOKEN"
-      - name: Deploy to production
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: vercel deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
+        run: vercel deploy --prod --yes --archive=tgz --token="$VERCEL_TOKEN"
