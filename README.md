@@ -2,7 +2,7 @@
 
 Browse-only developer study & interview handbook. Conspect markdown lives in `resources/en` and `resources/ru` (same basenames — see `.cursor/rules/locale-sync.mdc`) and is turned into static pages at build time. Edit notes in the separate **[mc-content](https://github.com/DevPrimer/mc-content)** repo (or a local `resources/` tree). This app repo gitignores `resources/`; Vercel and CI shallow-clone mc-content at build time (`scripts/ensure-resources.ts`).
 
-Live site: [https://myconspect-nine.vercel.app](https://myconspect-nine.vercel.app) (Vercel team **MyConspect Host** — `myconspect-host`). Legacy URL [myconspect.vercel.app](https://myconspect.vercel.app) may still point at the old team until you move the domain.
+Live site: [https://devprimer-myconspect-host.vercel.app](https://devprimer-myconspect-host.vercel.app) (Vercel project **devprimer**, team **MyConspect Host** — `myconspect-host`). [myconspect-nine.vercel.app](https://myconspect-nine.vercel.app) still aliases the same deployment. Plain [devprimer.vercel.app](https://devprimer.vercel.app) is a different project on another Vercel account (not yours to move). Legacy [myconspect.vercel.app](https://myconspect.vercel.app) is the old personal-team project.
 
 Useful study links: [roadmap.sh](https://roadmap.sh/), [StackBlitz](https://stackblitz.com/), [GitNation](https://portal.gitnation.org/). Extra intro notes from the old Core README are in `resources/en/0_intro.md`.
 
@@ -86,15 +86,15 @@ Do **not** set `MYCONSPECT_NOTES_ROOT` or `DEVPRIMER_NOTES_ROOT` on the Vercel p
 
 ### Vercel target: MyConspect Host (Hobby)
 
-Production should ship to the **[myconspect](https://vercel.com/myconspect-host/myconspect)** project on team **[MyConspect Host](https://vercel.com/myconspect-host)** (`myconspect-nine.vercel.app`), not the old personal/DevPrimer-linked project.
+Production should ship to the **[devprimer](https://vercel.com/myconspect-host/devprimer)** project on team **[MyConspect Host](https://vercel.com/myconspect-host)** (`devprimer-myconspect-host.vercel.app`), not the old personal `myconspect` project.
 
 **One-time setup on Vercel**
 
-1. [myconspect-host](https://vercel.com/myconspect-host) → project **myconspect** → **Connect Git Repository** → **`MyConspect/mc-app`**, production branch **`main`**.
+1. [myconspect-host](https://vercel.com/myconspect-host) → project **devprimer** → **Connect Git Repository** → **`MyConspect/mc-app`**, production branch **`main`**.
 2. GitHub → **MyConspect** org → **GitHub Apps** → **Vercel** → grant access to **mc-app**.
 3. Copy **Team ID**: [Team Settings → General](https://vercel.com/myconspect-host/~/settings) (starts with `team_`).
-4. Copy **Project ID**: [Project Settings → General](https://vercel.com/myconspect-host/myconspect/settings) (starts with `prj_`).
-5. **Environment variables** on that project (Production + Preview): `RESOURCES_GIT_URL` = `https://github.com/MyConspect/mc-content.git`, plus `RESOURCES_GIT_TOKEN` if the repo is private. Optionally `NEXT_PUBLIC_SITE_URL` = `https://myconspect-nine.vercel.app` (no trailing slash).
+4. Copy **Project ID**: [Project Settings → General](https://vercel.com/myconspect-host/devprimer/settings) (starts with `prj_`).
+5. **Environment variables** on that project (Production + Preview): `RESOURCES_GIT_URL` = `https://github.com/MyConspect/mc-content.git`, plus `RESOURCES_GIT_TOKEN` if the repo is private. Optionally `NEXT_PUBLIC_SITE_URL` = `https://devprimer-myconspect-host.vercel.app` (no trailing slash).
 
 **GitHub Actions secrets** on **MyConspect/mc-app** (`.github/workflows/ci.yml` `deploy` job on push to `main`):
 
@@ -135,7 +135,7 @@ Optional [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-gith
 
 ### Production not updating after pushes to `main`
 
-**Symptom:** GitHub Actions on `main` succeed, but [myconspect on MyConspect Host](https://vercel.com/myconspect-host/myconspect) shows no new deployments.
+**Symptom:** GitHub Actions on `main` succeed, but [devprimer on MyConspect Host](https://vercel.com/myconspect-host/devprimer) shows no new deployments.
 
 **Checks:**
 
