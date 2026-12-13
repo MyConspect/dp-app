@@ -25,7 +25,12 @@ function resolveMainUpdatedIso() {
       // ref missing (shallow clone, no fetch)
     }
   }
-  return gitIso("HEAD");
+  try {
+    return gitIso("HEAD");
+  } catch {
+    // Vercel archive / exported uploads have no .git
+    return new Date().toISOString();
+  }
 }
 
 const iso = resolveMainUpdatedIso();
