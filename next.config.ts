@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./resources/**/*"],
   },
+  outputFileTracingExcludes: {
+    "/*": [".env.local", ".env*.local"],
+  },
   experimental: {
     staleTimes: {
       dynamic: 0,
