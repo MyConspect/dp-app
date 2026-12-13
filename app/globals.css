@@ -40,8 +40,13 @@
 }
 
 :root {
+  --handbook-header-height: 48px;
+  --handbook-breadcrumb-bar-height: 38px;
   /* App header + main breadcrumb + main padding — sectioned hub column height budget. */
-  --handbook-sectioned-column-max-height: calc(100dvh - 56px - 46px - 36px);
+  --handbook-sectioned-column-max-height: calc(
+    100dvh - var(--handbook-header-height) - var(--handbook-breadcrumb-bar-height) -
+      36px
+  );
   --handbook-hub-column-width: 320px;
   --handbook-hub-column-gap: 0;
   --handbook-hub-part-min-height: 900px;
@@ -55,6 +60,7 @@
     var(--handbook-sidebar-chrome-pad-y) +
       var(--handbook-sidebar-section-switcher-height) / 2
   );
+
   --background: var(--color-background);
   --foreground: var(--color-foreground);
   --surface: var(--color-surface);
@@ -99,6 +105,13 @@
   --pro-marker-bg: var(--slot-accent-bg-cases);
   --con-marker: var(--slot-accent-avoid);
   --con-marker-bg: var(--slot-accent-bg-avoid);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --handbook-header-height: 56px;
+    --handbook-breadcrumb-bar-height: 46px;
+  }
 }
 
 .dark {

@@ -1,2 +1,2 @@
 export const handbookIconButtonClass =
-  "inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border text-base text-muted-foreground transition-colors hover:bg-zinc-100 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 dark:hover:bg-zinc-800";
+  "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border text-sm text-muted-foreground transition-colors hover:bg-zinc-100 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 md:h-9 md:w-9 md:rounded-lg md:text-base dark:hover:bg-zinc-800";

@@ -21,7 +21,7 @@ export function HandbookBreadcrumbs() {
       aria-label="Breadcrumb"
       className="handbook-breadcrumbs min-w-0 w-full overflow-x-auto overscroll-x-contain"
     >
-      <ol className="flex w-max max-w-none flex-nowrap items-center gap-x-1.5 whitespace-nowrap text-sm font-medium leading-none">
+      <ol className="flex w-max max-w-none flex-nowrap items-center gap-x-1 whitespace-nowrap text-xs font-medium leading-none md:gap-x-1.5 md:text-sm">
         {chain.map((row, index) => {
           const isLast = index === chain.length - 1;
           return (

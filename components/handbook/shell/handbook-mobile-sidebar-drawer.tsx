@@ -44,7 +44,7 @@ export function HandbookMobileSidebarDrawer() {
     <>
       <CloseSidebarOnLeafNavigate />
       <div
-        className="fixed inset-x-0 bottom-0 top-[56px] z-40 bg-surface md:hidden"
+        className="fixed inset-x-0 bottom-0 top-[var(--handbook-header-height)] z-40 bg-surface md:hidden"
         role="dialog"
         aria-modal="true"
         aria-label="Navigation"
