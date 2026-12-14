@@ -93,28 +93,28 @@ Production should ship to the **[devprimer](https://vercel.com/myconspect-host/d
 4. Copy **Project ID**: [Project Settings → General](https://vercel.com/myconspect-host/devprimer/settings) (starts with `prj_`).
 5. **Environment variables** on that project (Production + Preview): `RESOURCES_GIT_URL` = `https://github.com/MyConspect/dp-content.git`, plus `RESOURCES_GIT_TOKEN` if the repo is private. Optionally `NEXT_PUBLIC_SITE_URL` = `https://devprimer-host.vercel.app` (no trailing slash).
 
-**GitHub Actions secrets** on **MyConspect/dp-app** (`.github/workflows/ci.yml` `deploy` job on push to `main`):
+**Vercel OIDC for GitHub Actions** (`.github/workflows/ci.yml` `deploy` job on push to `main`) — preferred; no long-lived `VERCEL_TOKEN` secret.
 
-| Secret              | Required | Purpose                                                                      |
-| ------------------- | -------- | ---------------------------------------------------------------------------- |
-| `VERCEL_TOKEN`      | Yes      | **Classic** [personal token](https://vercel.com/account/tokens) (OAuth CLI login cannot mint tokens). Must access **MyConspect Host**. |
-| `VERCEL_ORG_ID`     | Yes      | Team ID from step 3 (`team_…`)                                               |
-| `VERCEL_PROJECT_ID` | Yes      | Project ID from step 4 (`prj_…`)                                             |
+1. **MyConspect Host** → Settings → Build and Deployment → [OIDC Policies](https://vercel.com/myconspect-host/~/settings/build-and-deployment#oidc-cli-policies) → add **Vercel CLI** policy:
+   - Provider: **GitHub Actions**
+   - Repository: **`MyConspect/dp-app`**
+   - Branch: **`main`** (optional but recommended)
+   - Commands: **`deploy`**, **`env pull (production)`** (or broader deploy scope)
+   - Project: **devprimer** (or all projects)
+2. **GitHub Actions variables** on **MyConspect/dp-app** (Settings → Secrets and variables → Actions → **Variables**):
+
+| Variable            | Value |
+| ------------------- | ----- |
+| `VERCEL_ORG_ID`     | `team_Ia5xRRpqRlz8CSpumoyU8AGO` |
+| `VERCEL_PROJECT_ID` | `prj_Z8dVkHjDkoZc89KIOoc4E2Gq78Lw` |
 
 ```bash
-# Preflight (classic token or local ~/.vercel auth):
-./scripts/check-vercel-token.sh
-# or: VERCEL_CLASSIC_TOKEN='…' ./scripts/check-vercel-token.sh
-
-VERCEL_CLASSIC_TOKEN='…' ./scripts/sync-vercel-token-secret.sh
-# Or sync token + team/project IDs from `vercel login`:
-./scripts/sync-vercel-secrets-from-cli.sh
-
-gh secret set VERCEL_ORG_ID --repo MyConspect/dp-app
-gh secret set VERCEL_PROJECT_ID --repo MyConspect/dp-app
+./scripts/sync-vercel-github-vars.sh
 ```
 
-If CI prints `VERCEL_TOKEN rejected (HTTP 403)`, the response body usually includes `"invalidToken": true` — rotate the token at [Account Tokens](https://vercel.com/account/tokens) (must be **classic**, not an expired OAuth session). Re-run deploy via **Actions → CI → Run workflow** on `main` after updating the secret.
+The deploy job uses [`vercel/authenticate-cli-action`](https://github.com/vercel/authenticate-cli-action) to exchange a GitHub OIDC token for a short-lived CLI token.
+
+**Legacy fallback (local CLI / manual secret):** if you still use a personal [Account Access Token](https://vercel.com/account/tokens), `vercel login` does **not** create one — create it under Account → Tokens. Preflight with `./scripts/check-vercel-token.sh`, then `VERCEL_CLASSIC_TOKEN='…' ./scripts/sync-vercel-token-secret.sh`. `"invalidToken": true` means the token was revoked or was never an Account Access Token.
 
 **MyConspect Host** IDs (Dec 2026): `VERCEL_ORG_ID` = `team_Ia5xRRpqRlz8CSpumoyU8AGO`, `VERCEL_PROJECT_ID` = `prj_Z8dVkHjDkoZc89KIOoc4E2Gq78Lw`. Legacy `team_rQid9ofaphV3xSDDgz4HNRBa` / `prj_l3xAcgdWkUfVoouKCs0zd1ZLNARW` were the old personal-team project.
 

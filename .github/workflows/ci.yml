@@ -85,6 +85,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID || secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID || secrets.VERCEL_PROJECT_ID }}
     concurrency:
       group: vercel-production
       cancel-in-progress: false
@@ -116,45 +120,20 @@ jobs:
           path: dp-content
           token: ${{ secrets.DP_CONTENT_PAT || secrets.DP_CONTENT_PAT || secrets.RESOURCES_GIT_TOKEN }}
           persist-credentials: false
-      - name: Require Vercel secrets
+      - name: Require Vercel team and project
         run: |
           missing=
-          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+          for name in VERCEL_ORG_ID VERCEL_PROJECT_ID; do
             if [ -z "${!name}" ]; then
-              echo "::error::Missing GitHub secret $name"
+              echo "::error::Missing Actions variable or secret $name. Run scripts/sync-vercel-github-vars.sh or see README (Vercel OIDC)."
               missing=1
             fi
           done
           if [ -n "$missing" ]; then exit 1; fi
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      - name: Verify Vercel token
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-        run: |
-          set -euo pipefail
-          if [ -z "${VERCEL_TOKEN}" ]; then
-            echo "::error::VERCEL_TOKEN is empty in GitHub Actions secrets."
-            exit 1
-          fi
-          probe() {
-            curl -sS -o /tmp/vercel-user.json -w "%{http_code}" \
-              -H "Authorization: Bearer ${VERCEL_TOKEN}" \
-              "$1"
-          }
-          code="$(probe "https://api.vercel.com/v2/user")"
-          if [ "$code" != "200" ] && [ -n "${VERCEL_ORG_ID:-}" ]; then
-            code="$(probe "https://api.vercel.com/v2/user?teamId=${VERCEL_ORG_ID}")"
-          fi
-          if [ "$code" != "200" ]; then
-            echo "Vercel API response:"
-            python3 -c 'import json; print(json.dumps(json.load(open("/tmp/vercel-user.json")), indent=2))' 2>/dev/null || cat /tmp/vercel-user.json
-            echo "::error::VERCEL_TOKEN rejected (HTTP ${code}). Create a classic token at https://vercel.com/account/tokens, verify with scripts/check-vercel-token.sh, then run scripts/sync-vercel-token-secret.sh"
-            exit 1
-          fi
+      - name: Authenticate Vercel CLI (OIDC)
+        uses: vercel/authenticate-cli-action@v1.0.0
+        with:
+          team: ${{ env.VERCEL_ORG_ID }}
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -163,9 +142,6 @@ jobs:
       - name: Install Vercel CLI
         run: npm install --global vercel@69.1.0
       - name: Link Vercel project
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           rm -rf .vercel
           mkdir -p .vercel
@@ -178,10 +154,6 @@ jobs:
       - name: Pull Vercel environment
         continue-on-error: true
         id: vercel_pull
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
       - name: Strip invalid notes root from Vercel env
         run: |
@@ -195,9 +167,6 @@ jobs:
           fi
       - name: Deploy to production
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           MYCONSPECT_NOTES_ROOT: ""
           DEVPRIMER_NOTES_ROOT: ""
         run: vercel deploy --prod --yes --archive=tgz --token="$VERCEL_TOKEN"
