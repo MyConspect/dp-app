@@ -95,12 +95,13 @@ Production should ship to the **[devprimer](https://vercel.com/myconspect-host/d
 
 **Vercel OIDC for GitHub Actions** (`.github/workflows/ci.yml` `deploy` job on push to `main`) — preferred; no long-lived `VERCEL_TOKEN` secret.
 
-1. **MyConspect Host** → Settings → Build and Deployment → [OIDC Policies](https://vercel.com/myconspect-host/~/settings/build-and-deployment#oidc-cli-policies) → add **Vercel CLI** policy:
-   - Provider: **GitHub Actions**
-   - Repository: **`MyConspect/dp-app`**
-   - Branch: **`main`** (optional but recommended)
-   - Commands: **`deploy`**, **`env pull (production)`** (or broader deploy scope)
-   - Project: **devprimer** (or all projects)
+1. **MyConspect Host** → [Add Vercel CLI OIDC policy](https://vercel.com/myconspect-host/~/settings/build-and-deployment?addOidcPolicy=vercel-cli) (required — without this, exchange returns **HTTP 400**):
+   - GitHub account **MyConspect**, repository **`MyConspect/dp-app`**
+   - Audience **`https://github.com/MyConspect`** (must match workflow `audience` input)
+   - Workflow **`CI`** only if you restrict workflows (file `.github/workflows/ci.yml`, `name: CI`)
+   - Commands: **`deploy`**, **`env pull (production)`**
+   - Project: **devprimer**
+   - Or run `./scripts/setup-vercel-oidc-policy.sh` after `vercel login` with an [Account Access Token](https://vercel.com/account/tokens)
 2. **GitHub Actions variables** on **MyConspect/dp-app** (Settings → Secrets and variables → Actions → **Variables**):
 
 | Variable            | Value |

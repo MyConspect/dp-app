@@ -122,6 +122,7 @@ jobs:
           persist-credentials: false
       - name: Require Vercel team and project
         run: |
+          set -euo pipefail
           missing=
           for name in VERCEL_ORG_ID VERCEL_PROJECT_ID; do
             if [ -z "${!name}" ]; then
@@ -130,10 +131,44 @@ jobs:
             fi
           done
           if [ -n "$missing" ]; then exit 1; fi
+          case "$VERCEL_ORG_ID" in
+            team_*) ;;
+            *)
+              echo "::error::VERCEL_ORG_ID must be a canonical team ID (team_…), not a slug. Expected team_Ia5xRRpqRlz8CSpumoyU8AGO for MyConspect Host."
+              exit 1
+              ;;
+          esac
       - name: Authenticate Vercel CLI (OIDC)
+        id: vercel_oidc
+        continue-on-error: true
         uses: vercel/authenticate-cli-action@v1.0.0
         with:
           team: ${{ env.VERCEL_ORG_ID }}
+          audience: https://github.com/MyConspect
+          policy: ${{ vars.VERCEL_OIDC_POLICY_ID }}
+      - name: Authenticate Vercel CLI (access token fallback)
+        if: steps.vercel_oidc.outcome != 'success'
+        env:
+          VERCEL_ACCESS_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_ACCESS_TOKEN:-}" ]; then
+            echo "::error::OIDC token exchange failed (HTTP 400 usually means no Vercel CLI OIDC policy, or audience/repo/workflow mismatch)."
+            echo "Create policy: https://vercel.com/myconspect-host/~/settings/build-and-deployment?addOidcPolicy=vercel-cli"
+            echo "Claims: aud=https://github.com/MyConspect, repository=MyConspect/dp-app (workflow name CI optional)."
+            echo "Or set secrets.VERCEL_TOKEN to a valid Account Access Token: https://vercel.com/account/tokens"
+            exit 1
+          fi
+          code=$(curl -sS -o /tmp/vercel-user.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${VERCEL_ACCESS_TOKEN}" \
+            "https://api.vercel.com/v2/user?teamId=${VERCEL_ORG_ID}")
+          if [ "$code" != "200" ]; then
+            python3 -c 'import json; print(json.dumps(json.load(open("/tmp/vercel-user.json")), indent=2))' 2>/dev/null || true
+            echo "::error::VERCEL_TOKEN fallback rejected (HTTP ${code}). Create Account Access Token at https://vercel.com/account/tokens"
+            exit 1
+          fi
+          echo "VERCEL_TOKEN=${VERCEL_ACCESS_TOKEN}" >> "$GITHUB_ENV"
+          echo "VERCEL_ORG_ID=${VERCEL_ORG_ID}" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
