@@ -102,10 +102,19 @@ Production should ship to the **[devprimer](https://vercel.com/myconspect-host/d
 | `VERCEL_PROJECT_ID` | Yes      | Project ID from step 4 (`prj_…`)                                             |
 
 ```bash
-gh secret set VERCEL_TOKEN --repo MyConspect/dp-app
+# Preflight (classic token or local ~/.vercel auth):
+./scripts/check-vercel-token.sh
+# or: VERCEL_CLASSIC_TOKEN='…' ./scripts/check-vercel-token.sh
+
+VERCEL_CLASSIC_TOKEN='…' ./scripts/sync-vercel-token-secret.sh
+# Or sync token + team/project IDs from `vercel login`:
+./scripts/sync-vercel-secrets-from-cli.sh
+
 gh secret set VERCEL_ORG_ID --repo MyConspect/dp-app
 gh secret set VERCEL_PROJECT_ID --repo MyConspect/dp-app
 ```
+
+If CI prints `VERCEL_TOKEN rejected (HTTP 403)`, the response body usually includes `"invalidToken": true` — rotate the token at [Account Tokens](https://vercel.com/account/tokens) (must be **classic**, not an expired OAuth session). Re-run deploy via **Actions → CI → Run workflow** on `main` after updating the secret.
 
 **MyConspect Host** IDs (Dec 2026): `VERCEL_ORG_ID` = `team_Ia5xRRpqRlz8CSpumoyU8AGO`, `VERCEL_PROJECT_ID` = `prj_Z8dVkHjDkoZc89KIOoc4E2Gq78Lw`. Legacy `team_rQid9ofaphV3xSDDgz4HNRBa` / `prj_l3xAcgdWkUfVoouKCs0zd1ZLNARW` were the old personal-team project.
 

@@ -11,6 +11,9 @@ if [ -z "${VERCEL_CLASSIC_TOKEN:-}" ]; then
   exit 1
 fi
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VERCEL_CLASSIC_TOKEN="$VERCEL_CLASSIC_TOKEN" "$SCRIPT_DIR/check-vercel-token.sh"
+
 if ! command -v gh >/dev/null 2>&1; then
   echo "Install GitHub CLI (gh) and authenticate (gh auth login)." >&2
   exit 1
