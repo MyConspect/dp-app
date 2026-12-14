@@ -61,6 +61,8 @@ if [ "$code_team" = "200" ]; then
 fi
 
 echo >&2
-echo "Create a classic token: https://vercel.com/account/tokens" >&2
-echo "Then: VERCEL_CLASSIC_TOKEN='…' ./scripts/sync-vercel-token-secret.sh" >&2
+echo "This is not fixed by vercel login — OAuth/CLI session tokens are not Account Access Tokens." >&2
+echo "Create a new token at https://vercel.com/account/tokens (Account → Tokens), scoped to MyConspect Host." >&2
+echo "Then: VERCEL_CLASSIC_TOKEN='…' ./scripts/check-vercel-token.sh && ./scripts/sync-vercel-token-secret.sh" >&2
+echo "For CI, prefer OIDC: see README → Vercel OIDC (no rotating VERCEL_TOKEN secret)." >&2
 exit 1
