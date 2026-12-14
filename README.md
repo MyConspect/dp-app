@@ -1,6 +1,6 @@
 # DevPrimer
 
-Browse-only developer study & interview handbook. Conspect markdown lives in `resources/en` and `resources/ru` (same basenames — see `.cursor/rules/locale-sync.mdc`) and is turned into static pages at build time. Edit notes in the separate **[dp-content](https://github.com/MyConspect/dp-content)** repo (or a local `resources/` tree). This app repo gitignores `resources/`; Vercel and CI shallow-clone dp-content at build time (`scripts/ensure-resources.ts`).
+Browse-only developer study & interview handbook. Conspect markdown lives in `resources/en` and `resources/ru` (same basenames in both locales) and is turned into static pages at build time. Edit notes in the separate **[dp-content](https://github.com/MyConspect/dp-content)** repo (or a local `resources/` tree). This app repo gitignores `resources/`; Vercel and CI shallow-clone dp-content at build time (`scripts/ensure-resources.mjs`).
 
 Live site: [https://devprimer-host.vercel.app](https://devprimer-host.vercel.app) (Vercel project **devprimer**, team **MyConspect Host** — `myconspect-host`). Also [devprimer-myconspect-host.vercel.app](https://devprimer-myconspect-host.vercel.app) and [myconspect-nine.vercel.app](https://myconspect-nine.vercel.app). Plain [devprimer.vercel.app](https://devprimer.vercel.app) is a different project on another Vercel account. Legacy [myconspect.vercel.app](https://myconspect.vercel.app) is the old personal-team project.
 
@@ -27,26 +27,23 @@ npm run build
 npm start
 ```
 
-## E2E (sidebar)
+## Verification
 
-Cypress checks real sidebar clicks (cluster open/close, hash, scroll). Production server on port 3456:
-
-```bash
-npm run build
-npm run test:e2e
-```
-
-Interactive:
+Nav/catalog checks and manual smoke URLs: **[docs/verify.md](docs/verify.md)**. With `MYCONSPECT_NOTES_ROOT=../dp-content`:
 
 ```bash
-npm run build
-npm run start:e2e
-npm run cypress:open
+npm test
+npm run verify:pages
+npm run audit:nav-steps
+npm run audit:catalog
+npm run audit:concept-pager
 ```
+
+CI runs those (except `audit:note-links`, which is informational only — see verify doc).
 
 ## Content
 
-Topic files are `resources/en/*_*.md` and `resources/ru/*_*.md` (same basenames). The public catalog is `lib/catalog`. Files not listed there (personal notes, link hubs) are not published. Locale sync rules: `.cursor/rules/locale-sync.mdc`.
+Topic files are `resources/en/*_*.md` and `resources/ru/*_*.md` (same basenames). The public catalog is `lib/catalog`. Files not listed there (personal notes, link hubs) are not published. Locale sync: `en/` and `ru/` keep the same basenames.
 
 How to split: **track** → optional **subject** (HTML, CSS, JavaScript, React, …) → **cluster** (Core / Browser / Additional, or subject-specific names) → **topic** (one markdown file / one page) → **concept** (one `<details>` accordion). Rules and examples: `/instructions`.
 
@@ -128,7 +125,7 @@ Force a full regen (local or CI): `FULL_CONTENT_BUILD=1 npm run build`.
 
 GitHub Actions:
 
-- `.github/workflows/ci.yml` — `npm ci`, lint, tests, `check-order`, production build, Cypress sidebar E2E on push and PRs to `main` / `dev`; on **push to `main`**, deploys production to Vercel after `check` (needs `VERCEL_*` secrets below)
+- `.github/workflows/ci.yml` — `npm ci`, `npm test`, nav/catalog audits, `verify:pages`, lint, production build on push and PRs to `main` / `dev`; on **push to `main`**, deploys production to Vercel after `check` (needs `VERCEL_*` secrets below)
 - `.github/workflows/check-conspect.yml` — scheduled source URL audit (same secrets)
 
 Optional [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github) previews: PRs to **`MyConspect/dp-app`** can get preview URLs once Git is connected. **`vercel.json`** disables Git deploys except on **`main`** to reduce duplicate production builds while the **`deploy`** job is enabled.

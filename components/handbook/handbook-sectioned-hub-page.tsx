@@ -1,5 +1,7 @@
 "use client";
 
+import { dispatchHandbookPageReady } from "@/components/handbook/shell/handbook-page-ready";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { HandbookSectionedHubSkeleton } from "@/components/handbook/handbook-sectioned-hub-skeleton";
 import {
@@ -78,10 +80,18 @@ function layoutSectionedHub(
 }
 
 export function HandbookSectionedHubPage({ html }: { html: string }) {
+  const pathname = usePathname();
   const ref = useRef<HTMLDivElement>(null);
   const [isPacking, setIsPacking] = useState(true);
   const [skeletonCols, setSkeletonCols] = useState(3);
   const showInitialSkeleton = useRef(true);
+
+  useEffect(() => {
+    if (isPacking) {
+      return;
+    }
+    dispatchHandbookPageReady(pathname);
+  }, [isPacking, pathname]);
 
   useEffect(() => {
     const page = ref.current;

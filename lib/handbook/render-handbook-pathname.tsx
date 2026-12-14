@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { HandbookPageReady } from "@/components/handbook/shell/handbook-page-ready";
 import { ConceptDetailArticle } from "@/components/handbook/concept-detail-article";
 import { HandbookSectionedHubPage } from "@/components/handbook/handbook-sectioned-hub-page";
 import {
@@ -24,6 +25,7 @@ export async function renderHandbookPathname(pathname: string) {
     const { prev, next } = conceptPagerNeighbors(nav.rows, pathname);
     return (
       <div className="handbook-page">
+        <HandbookPageReady />
         <ConceptDetailArticle
           title={concept.title}
           bodyHtml={concept.bodyHtml}
@@ -44,5 +46,10 @@ export async function renderHandbookPathname(pathname: string) {
     return <HandbookSectionedHubPage html={html} />;
   }
 
-  return <div className="handbook-page" dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <div className="handbook-page">
+      <HandbookPageReady />
+      <div dangerouslySetInnerHTML={{ __html: html }} />
+    </div>
+  );
 }

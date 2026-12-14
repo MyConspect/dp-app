@@ -1,8 +1,24 @@
 import type { MouseEvent } from "react";
 import type { SidebarRow } from "@/lib/nav/types";
 
-/** Sticky `top` step; must match rendered row band (`SIDEBAR_ROW_SHELL`). */
+/** Fallback sticky step before a row's height is measured. */
 export const SIDEBAR_STICKY_ROW_PX = 40;
+
+/** Cumulative sticky `top` (px). Unmeasured or empty rows use `fallbackPx`. */
+export function stickyTopsFromHeights(
+  orderedIds: readonly string[],
+  heights: ReadonlyMap<string, number>,
+  fallbackPx: number,
+): Map<string, number> {
+  const tops = new Map<string, number>();
+  let offset = 0;
+  for (const id of orderedIds) {
+    tops.set(id, offset);
+    const height = heights.get(id);
+    offset += height !== undefined && height > 0 ? height : fallbackPx;
+  }
+  return tops;
+}
 
 const SIDEBAR_ROW_IDLE =
   "bg-surface hover:bg-zinc-100 dark:hover:bg-zinc-800/90";
@@ -46,16 +62,22 @@ export function sidebarRowStyle(
   visualStep: number,
   sticky: boolean,
   stickyIndex: number | undefined,
+  stickyTopPx?: number,
 ): {
   paddingLeft: string;
   top?: string;
   zIndex?: number;
 } {
+  const top =
+    stickyTopPx !== undefined
+      ? `${stickyTopPx}px`
+      : `calc(${stickyIndex} * var(--handbook-sidebar-sticky-row-px, ${SIDEBAR_STICKY_ROW_PX}px))`;
+
   return {
     paddingLeft: `calc(var(--handbook-sidebar-indent-base, 8px) + var(--handbook-sidebar-indent-step, 12px) * ${visualStep})`,
     ...(sticky && stickyIndex !== undefined
       ? {
-          top: `calc(${stickyIndex} * var(--handbook-sidebar-sticky-row-px, ${SIDEBAR_STICKY_ROW_PX}px))`,
+          top,
           zIndex: 30 - stickyIndex,
         }
       : {}),

@@ -110,14 +110,6 @@ export function registerNoteHrefIndex(
   });
 }
 
-export function clearNoteHrefIndex(locale?: ContentLocale): void {
-  if (locale === undefined) {
-    indexByLocale.clear();
-    return;
-  }
-  indexByLocale.delete(locale);
-}
-
 function resolveConceptInBasename(
   index: NoteHrefIndex,
   basename: string,

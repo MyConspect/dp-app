@@ -39,24 +39,6 @@ export function normalizeSearchQuery(query: string): string {
   return query.trim().toLowerCase();
 }
 
-/** Lowercase ancestor labels + this row’s label (root → leaf). */
-export function buildSearchBlobById(
-  nodes: SidebarRow[],
-  idById: Map<string, SidebarRow>,
-): Map<string, string> {
-  const blobs = new Map<string, string>();
-  for (const node of nodes) {
-    const labels: string[] = [];
-    let current: SidebarRow | undefined = node;
-    while (current) {
-      labels.unshift(current.label);
-      current = current.parentId ? idById.get(current.parentId) : undefined;
-    }
-    blobs.set(node.id, labels.join(" ").toLowerCase());
-  }
-  return blobs;
-}
-
 export function matchRowIdsForTopics(
   rows: SidebarRow[],
   section: HandbookSection,
@@ -97,55 +79,6 @@ export function matchRowIdsForNotes(
     }
   }
   return matchIds;
-}
-
-function fillKeepSubtree(
-  childIndex: Map<string | null, SidebarRow[]>,
-  id: string,
-  matchIds: Set<string>,
-  keep: Map<string, boolean>,
-): boolean {
-  const children = sidebarChildrenIndexed(childIndex, id);
-  let childKeeps = false;
-  for (const child of children) {
-    if (fillKeepSubtree(childIndex, child.id, matchIds, keep)) {
-      childKeeps = true;
-    }
-  }
-  const self = matchIds.has(id);
-  const nodeKeep = self || childKeeps;
-  keep.set(id, nodeKeep);
-  return nodeKeep;
-}
-
-function collectSearchVisibleRows(
-  childIndex: Map<string | null, SidebarRow[]>,
-  parentId: string,
-  keep: Map<string, boolean>,
-  out: SidebarRow[],
-): void {
-  for (const child of sidebarChildrenIndexed(childIndex, parentId)) {
-    if (!keep.get(child.id)) {
-      continue;
-    }
-    out.push(child);
-    if (sidebarChildrenIndexed(childIndex, child.id).length > 0) {
-      collectSearchVisibleRows(childIndex, child.id, keep, out);
-    }
-  }
-}
-
-/** Depth-first visible rows under `sectionRootId` for search hits + ancestors. */
-export function searchVisibleRows(
-  childIndex: Map<string | null, SidebarRow[]>,
-  sectionRootId: string,
-  matchIds: Set<string>,
-): SidebarRow[] {
-  const keep = new Map<string, boolean>();
-  fillKeepSubtree(childIndex, sectionRootId, matchIds, keep);
-  const out: SidebarRow[] = [];
-  collectSearchVisibleRows(childIndex, sectionRootId, keep, out);
-  return out;
 }
 
 function subtreeHasMatch(

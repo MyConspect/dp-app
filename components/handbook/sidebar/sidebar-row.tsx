@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { RefObject } from "react";
+import { useCallback, type RefObject } from "react";
 import { sidebarChildrenIndexed } from "@/lib/nav/sidebar-index";
 import type { SidebarRow } from "@/lib/nav/types";
 import { SidebarChevron } from "@/components/assets/icons/sidebar-chevron";
@@ -22,8 +22,10 @@ type SidebarNavRowProps = {
   active: boolean;
   sticky: boolean;
   stickyIndex: number | undefined;
+  stickyTopPx: number | undefined;
   stickyStackSize: number;
   activeRowRef: RefObject<HTMLAnchorElement | null>;
+  setStickyNode: (id: string, node: HTMLAnchorElement | null) => void;
   onToggle: (id: string, parentId: string | null) => void;
   /** Flat result list: no chevrons, single indent, navigate on click. */
   flatSearch?: boolean;
@@ -41,8 +43,10 @@ export function SidebarNavRow({
   active,
   sticky,
   stickyIndex,
+  stickyTopPx,
   stickyStackSize,
   activeRowRef,
+  setStickyNode,
   onToggle,
   flatSearch = false,
   noteSnippet,
@@ -51,7 +55,17 @@ export function SidebarNavRow({
   const hasChildren = sidebarChildrenIndexed(childIndex, row.id).length > 0;
   const branchRow = hasChildren && !flatSearch;
   const visualStep = flatSearch ? 0 : Math.max(0, row.step - 1);
-  const style = sidebarRowStyle(visualStep, sticky, stickyIndex);
+  const style = sidebarRowStyle(visualStep, sticky, stickyIndex, stickyTopPx);
+  const anchorRef = useCallback(
+    (node: HTMLAnchorElement | null) => {
+      if (active) activeRowRef.current = node;
+      else if (node !== null && activeRowRef.current === node) {
+        activeRowRef.current = null;
+      }
+      setStickyNode(row.id, sticky ? node : null);
+    },
+    [active, activeRowRef, row.id, setStickyNode, sticky],
+  );
   const shellClass = rowShellClass(
     pathHighlight,
     sticky,
@@ -63,7 +77,7 @@ export function SidebarNavRow({
   if (branchRow) {
     return (
       <Link
-        ref={active ? activeRowRef : undefined}
+        ref={anchorRef}
         href={row.href}
         aria-current={active ? "page" : undefined}
         aria-expanded={open}
@@ -94,7 +108,7 @@ export function SidebarNavRow({
 
   return (
     <Link
-      ref={active ? activeRowRef : undefined}
+      ref={anchorRef}
       href={row.href}
       aria-current={active ? "page" : undefined}
       className={[

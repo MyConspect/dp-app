@@ -1,12 +1,10 @@
-import { buildSearchBlobById } from "@/lib/nav/search-sidebar";
 import { isConceptRowId } from "@/lib/nav/row-id";
-import type { HandbookSection, SidebarRow } from "@/lib/nav/types";
+import type { SidebarRow } from "@/lib/nav/types";
 
 export type NavIndexes = {
   childIndex: Map<string | null, SidebarRow[]>;
   idById: Map<string, SidebarRow>;
   hrefByHref: Map<string, SidebarRow>;
-  searchBlobById: Map<string, string>;
 };
 
 const navIndexesCache = new WeakMap<SidebarRow[], NavIndexes>();
@@ -33,7 +31,6 @@ export function getNavIndexes(nodes: SidebarRow[]): NavIndexes {
       childIndex: buildChildIndexUncached(nodes),
       idById,
       hrefByHref: new Map(nodes.map((n) => [n.href, n])),
-      searchBlobById: buildSearchBlobById(nodes, idById),
     };
     navIndexesCache.set(nodes, indexes);
   }
@@ -45,13 +42,6 @@ export function buildChildrenIndex(
   nodes: SidebarRow[],
 ): Map<string | null, SidebarRow[]> {
   return getNavIndexes(nodes).childIndex;
-}
-
-export function sidebarChildren(
-  nodes: SidebarRow[],
-  parentId: string | null,
-): SidebarRow[] {
-  return nodes.filter((n) => n.parentId === parentId);
 }
 
 export function sidebarChildrenIndexed(
@@ -77,21 +67,6 @@ export function countDescendantConcepts(
     }
   }
   return count;
-}
-
-export function resolveHandbookSection(
-  nodes: SidebarRow[],
-  nodeId: string,
-): HandbookSection | undefined {
-  return getNavIndexes(nodes).idById.get(nodeId)?.section;
-}
-
-/** Rows for one handbook section (sidebar/search filters). */
-export function rowsInSection(
-  nodes: SidebarRow[],
-  section: HandbookSection,
-): SidebarRow[] {
-  return nodes.filter((n) => n.section === section);
 }
 
 /** Active sidebar row: pathname match only (no hash). */

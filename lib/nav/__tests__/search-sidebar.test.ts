@@ -8,7 +8,6 @@ import {
   matchRowIdsForTopics,
   normalizeSearchQuery,
   searchVisibleMatchRows,
-  searchVisibleRows,
 } from "@/lib/nav/search-sidebar";
 
 const childIndex = SIDEBAR_TEST_CHILDREN_INDEX;
@@ -28,9 +27,7 @@ describe("search-sidebar", () => {
   it("searchVisibleMatchRows returns flat matches only", () => {
     const matchIds = matchRowIdsForTopics(SIDEBAR_TEST_NODES, "conspect", "html");
     const flat = searchVisibleMatchRows(childIndex, sectionRootId, matchIds);
-    const withAncestors = searchVisibleRows(childIndex, sectionRootId, matchIds);
     assert.ok(flat.length > 0);
-    assert.ok(withAncestors.length >= flat.length);
     assert.ok(flat.every((r) => matchIds.has(r.id)));
   });
 });

@@ -4,8 +4,6 @@ import {
   BOOKMARKS_STORAGE_KEY_LEGACY,
 } from "@/lib/constants/bookmarks";
 import { migrateLocalStorageItem } from "@/lib/ui/migrate-local-storage-item";
-import { sectionFromPathname } from "@/lib/nav/section";
-import type { HandbookSection } from "@/lib/nav/types";
 
 export type Bookmark = {
   readonly href: string;
@@ -80,15 +78,6 @@ function bookmarkKey(href: string): string {
   return href;
 }
 
-export function bookmarksInSection(
-  bookmarks: readonly Bookmark[],
-  section: HandbookSection,
-): Bookmark[] {
-  return bookmarks.filter(
-    (bookmark) => sectionFromPathname(bookmark.href) === section,
-  );
-}
-
 export function readBookmarks(): readonly Bookmark[] {
   if (typeof window !== "undefined") {
     storeHydratedOnClient = true;
@@ -157,11 +146,6 @@ function writeBookmarks(items: readonly Bookmark[]) {
   emitBookmarks();
 }
 
-export function isBookmarked(href: string): boolean {
-  const key = bookmarkKey(href);
-  return readBookmarks().some((bookmark) => bookmarkKey(bookmark.href) === key);
-}
-
 export function toggleBookmark(input: BookmarkInput): boolean {
   const href = normalizeHref(input.href);
   const title = normalizeTitle(input.title);
@@ -184,11 +168,4 @@ export function toggleBookmark(input: BookmarkInput): boolean {
 
 export function clearAllBookmarks(): void {
   writeBookmarks([]);
-}
-
-export function clearBookmarksInSection(section: HandbookSection): void {
-  const kept = readBookmarks().filter(
-    (bookmark) => sectionFromPathname(bookmark.href) !== section,
-  );
-  writeBookmarks(kept);
 }
