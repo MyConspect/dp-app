@@ -16,6 +16,23 @@ export MYCONSPECT_NOTES_ROOT=../dp-content
 | `npm run lint` | ESLint |
 | `npm test` | Unit tests for `lib/nav` tree/search/index |
 
+## CI (GitHub Actions `check` job)
+
+Runs on push/PR to `main` and `dev` with `dp-content` cloned beside the app (`MYCONSPECT_NOTES_ROOT`).
+
+| Command | Gates CI? |
+|---------|-----------|
+| `npm test` | Yes |
+| `npm run audit:nav-steps` | Yes |
+| `npm run audit:catalog` | Yes |
+| `npm run audit:concept-pager` | Yes |
+| `npm run verify:pages` | Yes |
+| `npm run audit:note-links` | No (`continue-on-error`) — many legacy unresolved targets in dp-content |
+| `npm run lint` | Yes |
+| `npm run build` | Yes |
+
+Cypress E2E is not wired in this repo (no `cypress/` or npm scripts). Use manual smoke URLs below until E2E is restored.
+
 ## Audit snapshot (2026-12-13)
 
 | Script | Result | Notes |

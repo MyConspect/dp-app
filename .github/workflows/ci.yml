@@ -54,6 +54,23 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci
+      - name: Nav unit tests
+        run: npm test
+        env:
+          MYCONSPECT_NOTES_ROOT: ${{ github.workspace }}/dp-content
+      - name: Nav/catalog audits
+        run: |
+          npm run audit:nav-steps
+          npm run audit:catalog
+          npm run audit:concept-pager
+          npm run verify:pages
+        env:
+          MYCONSPECT_NOTES_ROOT: ${{ github.workspace }}/dp-content
+      - name: Note link audit (informational)
+        continue-on-error: true
+        run: npm run audit:note-links
+        env:
+          MYCONSPECT_NOTES_ROOT: ${{ github.workspace }}/dp-content
       - run: npm run lint
       - run: npm run build
         env:
