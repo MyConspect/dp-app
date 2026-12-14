@@ -56,13 +56,3 @@ export function transformProsConsTable(table: string): string {
 
   return `<div class="pros-cons">${renderList("pro", proItems)}${renderList("con", conItems)}</div>`;
 }
-
-export function transformProsConsTables(html: string): string {
-  const tableRe = /<table>[\s\S]*?<\/table>/gi;
-  return html.replace(tableRe, (table) => {
-    if (!isProsConsTable(table)) {
-      return table;
-    }
-    return transformProsConsTable(table);
-  });
-}

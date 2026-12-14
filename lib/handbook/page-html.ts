@@ -2,7 +2,6 @@ import { markdownBasenameForCluster } from "@/lib/catalog/cluster-topic-files";
 import type { ContentLocale } from "@/lib/i18n/locales";
 import {
   conceptBodyShellHtml,
-  conceptHtml,
   hubFlatPageHtml,
   sectionedHubHtml,
   topicHtml,
@@ -19,10 +18,6 @@ import { conceptShowsDepthSwitcher } from "@/lib/parse/concept-depth-visibility"
 import { loadParsedConcept, loadParsedTopic } from "@/lib/parse";
 
 function basenameForRow(row: SidebarRow): string | undefined {
-  const concept = parseConceptRowId(row.id);
-  if (concept) {
-    return concept.basename;
-  }
   const clusterMatch = /^clu:([^:]+):([^:]+):([^:]+)$/.exec(row.id);
   if (clusterMatch) {
     return markdownBasenameForCluster(
@@ -86,17 +81,8 @@ export async function getHandbookPageHtml(
     return fallback;
   }
 
-  const conceptRef = parseConceptRowId(row.id);
-  if (conceptRef) {
-    const concept = await loadParsedConcept(
-      conceptRef.basename,
-      conceptRef.conceptId,
-      locale,
-    );
-    if (!concept) {
-      return fallback;
-    }
-    return conceptHtml(row.label, concept.html);
+  if (parseConceptRowId(row.id)) {
+    return fallback;
   }
 
   const childIndex = buildChildrenIndex(nav.rows);

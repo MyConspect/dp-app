@@ -41,6 +41,11 @@
 
 :root {
   --handbook-header-height: 48px;
+  --handbook-nav-progress: color-mix(
+    in srgb,
+    var(--color-foreground) 22%,
+    transparent
+  );
   --handbook-breadcrumb-bar-height: 38px;
   /* App header + main breadcrumb + main padding — sectioned hub column height budget. */
   --handbook-sectioned-column-max-height: calc(
@@ -115,6 +120,11 @@
 }
 
 .dark {
+  --handbook-nav-progress: color-mix(
+    in srgb,
+    var(--color-foreground) 38%,
+    transparent
+  );
   --border-warm: #3f3f46;
   --body-text: #d4d4d8;
   --link-accent: #93c5fd;
@@ -252,6 +262,45 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
+  transition: opacity 180ms ease;
+}
+
+html[data-handbook-navigating] .handbook-main-scroll {
+  opacity: 0.82;
+}
+
+.handbook-navigation-progress__shimmer {
+  height: 100%;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--handbook-nav-progress) 48%,
+    transparent 100%
+  );
+  animation: handbook-nav-progress-slide 1.15s ease-in-out infinite;
+}
+
+@keyframes handbook-nav-progress-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handbook-navigation-progress__shimmer {
+    animation: none;
+    width: 100%;
+    opacity: 0.45;
+    background: var(--handbook-nav-progress);
+  }
+
+  html[data-handbook-navigating] .handbook-main-scroll {
+    opacity: 1;
+  }
 }
 
 .handbook-page .handbook-hub-sectioned {

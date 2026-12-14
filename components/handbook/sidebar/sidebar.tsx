@@ -4,6 +4,10 @@ import { useRef } from "react";
 import { useSidebarScroll } from "@/components/handbook/sidebar/use-sidebar-scroll";
 import { useSidebarTree } from "@/components/handbook/sidebar/use-sidebar-tree";
 import { SidebarNavRow } from "@/components/handbook/sidebar/sidebar-row";
+import {
+  stickyIndexForMeasure,
+  useStickyRowTops,
+} from "@/components/handbook/sidebar/use-sticky-row-tops";
 
 export function Sidebar() {
   const {
@@ -23,6 +27,9 @@ export function Sidebar() {
 
   const asideRef = useRef<HTMLDivElement>(null);
   const activeRowRef = useRef<HTMLAnchorElement | null>(null);
+  const { stickyTops, setStickyNode } = useStickyRowTops(
+    stickyIndexForMeasure(searching, stickyPathIndex),
+  );
 
   useSidebarScroll(
     { asideRef, activeRowRef },
@@ -65,8 +72,10 @@ export function Sidebar() {
                     active={active}
                     sticky={sticky}
                     stickyIndex={stickyIndex}
+                    stickyTopPx={sticky ? stickyTops.get(row.id) : undefined}
                     stickyStackSize={stickyStackSize}
                     activeRowRef={activeRowRef}
+                    setStickyNode={setStickyNode}
                     onToggle={onToggle}
                     flatSearch={searching}
                     noteSnippet={noteSnippetsByRowId.get(row.id)}

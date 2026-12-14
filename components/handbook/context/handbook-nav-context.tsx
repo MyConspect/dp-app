@@ -15,7 +15,6 @@ import type { SidebarRow } from "@/lib/nav/types";
 type HandbookNavContextValue = {
   nodes: SidebarRow[];
   childIndex: Map<string | null, SidebarRow[]>;
-  searchBlobById: Map<string, string>;
   noteSearch: readonly NoteSearchEntry[];
   setNoteSearch: (entries: readonly NoteSearchEntry[]) => void;
 };
@@ -43,7 +42,6 @@ export function HandbookNavProvider({
     return {
       nodes,
       childIndex: indexes.childIndex,
-      searchBlobById: indexes.searchBlobById,
       noteSearch,
       setNoteSearch,
     };

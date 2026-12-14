@@ -4,7 +4,6 @@ import {
 } from "@/lib/nav/build-sidebar-rows";
 import {
   buildChildrenIndex,
-  sidebarChildren,
   sidebarChildrenIndexed,
 } from "@/lib/nav/sidebar-index";
 
@@ -540,4 +539,4 @@ export const SIDEBAR_TEST_NODE_COUNT = SIDEBAR_TEST_NODES.length;
 export const SIDEBAR_TEST_CHILDREN_INDEX =
   buildChildrenIndex(SIDEBAR_TEST_NODES);
 
-export { sidebarChildren, sidebarChildrenIndexed };
+export { sidebarChildrenIndexed };

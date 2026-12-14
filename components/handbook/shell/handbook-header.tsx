@@ -5,6 +5,7 @@ import { DevPrimerLogo } from "@/components/brand/devprimer-logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { HandbookHeaderSearch } from "@/components/handbook/shell/handbook-header-search";
 import { HandbookMobileMenuButton } from "@/components/handbook/shell/handbook-mobile-menu-button";
+import { HandbookNavigationProgress } from "@/components/handbook/shell/handbook-navigation-progress";
 
 const logoLinkClass =
   "inline-flex shrink-0 items-center self-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400";
@@ -24,6 +25,7 @@ export function HandbookHeader() {
         </div>
         <HandbookMobileMenuButton />
       </div>
+      <HandbookNavigationProgress />
     </header>
   );
 }

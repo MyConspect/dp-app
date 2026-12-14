@@ -1,5 +1,6 @@
 "use client";
 
+import { persistTheme, type Theme } from "@/lib/theme";
 import {
   createContext,
   useCallback,
@@ -11,10 +12,6 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
-
-const STORAGE_KEY = "theme";
-
-type Theme = "light" | "dark";
 
 type ThemeContextValue = {
   themes: Theme[];
@@ -32,22 +29,33 @@ function applyTheme(theme: Theme): void {
   root.style.colorScheme = theme;
 }
 
-function readStoredTheme(): Theme {
-  if (typeof window === "undefined") {
+function readDomTheme(fallback: Theme): Theme {
+  if (typeof document === "undefined") {
+    return fallback;
+  }
+  if (document.documentElement.classList.contains("dark")) {
+    return "dark";
+  }
+  if (document.documentElement.classList.contains("light")) {
     return "light";
   }
-  try {
-    return localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
-  } catch {
-    return "light";
-  }
+  return fallback;
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(readStoredTheme);
+export function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: ReactNode;
+  initialTheme: Theme;
+}) {
+  const [theme, setThemeState] = useState<Theme>(() =>
+    readDomTheme(initialTheme),
+  );
 
   useEffect(() => {
     applyTheme(theme);
+    persistTheme(theme);
   }, [theme]);
 
   const setTheme = useCallback<Dispatch<SetStateAction<string>>>((value) => {
@@ -57,11 +65,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
           ? (value(prev ?? "light") as Theme)
           : (value as Theme);
       const resolved: Theme = next === "dark" ? "dark" : "light";
-      try {
-        localStorage.setItem(STORAGE_KEY, resolved);
-      } catch {
-        /* private mode */
-      }
+      persistTheme(resolved);
       applyTheme(resolved);
       return resolved;
     });

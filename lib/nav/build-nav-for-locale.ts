@@ -24,10 +24,6 @@ function processNavCache(): Map<ContentLocale, ProcessNavEntry> {
   return globalForHandbookNav.__handbookNavProcessCache;
 }
 
-export function clearHandbookNavProcessCache(): void {
-  processNavCache().clear();
-}
-
 function buildNavForLocaleUncached(locale: ContentLocale): CatalogNavBuild {
   const parsedByBasename = new Map<string, ParsedTopic>();
   const basenames = [
@@ -62,12 +58,6 @@ function getHandbookNavProcessCached(locale: ContentLocale): CatalogNavBuild {
   store.set(locale, { stamp, build });
   return build;
 }
-
-/** Notes search corpus — lazy; same cost as before, deferred until first call. */
-export const getHandbookNoteSearch = cache(
-  (locale: ContentLocale = DEFAULT_CONTENT_LOCALE) =>
-    getHandbookNav(locale).getNoteSearch(),
-);
 
 export const getHandbookNav = cache(
   (locale: ContentLocale = DEFAULT_CONTENT_LOCALE): CatalogNavBuild =>

@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { MouseEvent } from "react";
-import { handleBranchRowClick } from "@/components/handbook/sidebar/sidebar-row-model";
+import {
+  handleBranchRowClick,
+  stickyTopsFromHeights,
+} from "@/components/handbook/sidebar/sidebar-row-model";
 
 function mockClick(
   modifiers: Partial<
@@ -22,6 +25,29 @@ function mockClick(
     },
   } as MouseEvent<HTMLAnchorElement> & { prevented: boolean };
 }
+
+describe("stickyTopsFromHeights", () => {
+  it("stacks each top from the heights above it", () => {
+    const tops = stickyTopsFromHeights(
+      ["a", "b", "c"],
+      new Map([
+        ["a", 40],
+        ["b", 68],
+        ["c", 96],
+      ]),
+      40,
+    );
+    assert.equal(tops.get("a"), 0);
+    assert.equal(tops.get("b"), 40);
+    assert.equal(tops.get("c"), 108);
+  });
+
+  it("uses the fallback height until a row is measured", () => {
+    const tops = stickyTopsFromHeights(["a", "b"], new Map([["a", 52]]), 40);
+    assert.equal(tops.get("a"), 0);
+    assert.equal(tops.get("b"), 52);
+  });
+});
 
 describe("handleBranchRowClick", () => {
   it("does nothing when modifier key held", () => {
