@@ -32,6 +32,8 @@ type SidebarNavRowProps = {
   /** Notes search: excerpt below title. */
   noteSnippet?: string;
   searchHighlightQuery?: string;
+  /** Browse path to this hit (Topics/Notes flat list). */
+  searchTrail?: string;
 };
 
 export function SidebarNavRow({
@@ -51,6 +53,7 @@ export function SidebarNavRow({
   flatSearch = false,
   noteSnippet,
   searchHighlightQuery = "",
+  searchTrail,
 }: SidebarNavRowProps) {
   const hasChildren = sidebarChildrenIndexed(childIndex, row.id).length > 0;
   const branchRow = hasChildren && !flatSearch;
@@ -104,7 +107,8 @@ export function SidebarNavRow({
     );
   }
 
-  const stackedNoteHit = flatSearch && noteSnippet;
+  const stackedSearchHit =
+    flatSearch && (searchTrail !== undefined || noteSnippet !== undefined);
 
   return (
     <Link
@@ -113,20 +117,27 @@ export function SidebarNavRow({
       aria-current={active ? "page" : undefined}
       className={[
         shellClass,
-        stackedNoteHit ? "flex flex-col gap-1" : labelClass,
+        stackedSearchHit ? "flex flex-col gap-0.5" : labelClass,
         "break-words pr-2",
       ].join(" ")}
       style={style}
     >
-      {stackedNoteHit ? (
+      {stackedSearchHit ? (
         <>
           <span className={labelClass}>{row.label}</span>
-          <span className="text-sm leading-relaxed text-zinc-600 line-clamp-3 dark:text-zinc-400">
-            <NoteSearchSnippetHighlighted
-              text={noteSnippet}
-              query={searchHighlightQuery}
-            />
-          </span>
+          {searchTrail ? (
+            <span className="text-xs leading-snug text-zinc-500 line-clamp-2 dark:text-zinc-500">
+              {searchTrail}
+            </span>
+          ) : null}
+          {noteSnippet ? (
+            <span className="text-sm leading-relaxed text-zinc-600 line-clamp-3 dark:text-zinc-400">
+              <NoteSearchSnippetHighlighted
+                text={noteSnippet}
+                query={searchHighlightQuery}
+              />
+            </span>
+          ) : null}
         </>
       ) : (
         row.label

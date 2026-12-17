@@ -109,3 +109,18 @@ export function mainBreadcrumbChain(
 
   return chain.filter((row) => row.parentId !== null);
 }
+
+/** Flat sidebar search: path to the hit (ancestors only; no section root or row title). */
+export function sidebarSearchTrailLabels(
+  nodes: SidebarRow[],
+  row: SidebarRow,
+): string {
+  const chain = breadcrumbChain(nodes, row.href);
+  if (chain.length <= 1) {
+    return "";
+  }
+  const ancestors = chain
+    .slice(0, -1)
+    .filter((r) => r.parentId !== null);
+  return ancestors.map((r) => r.label).join(" / ");
+}

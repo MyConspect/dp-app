@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import { useHandbookNav } from "@/components/handbook/context/handbook-nav-context";
 import { useSidebarScroll } from "@/components/handbook/sidebar/use-sidebar-scroll";
 import { useSidebarTree } from "@/components/handbook/sidebar/use-sidebar-tree";
 import { SidebarNavRow } from "@/components/handbook/sidebar/sidebar-row";
+import { sidebarSearchTrailLabels } from "@/lib/nav/sidebar-index";
 import {
   stickyIndexForMeasure,
   useStickyRowTops,
@@ -24,6 +26,7 @@ export function Sidebar() {
     noteSnippetsByRowId,
     searchHighlightQuery,
   } = useSidebarTree();
+  const { nodes } = useHandbookNav();
 
   const asideRef = useRef<HTMLDivElement>(null);
   const activeRowRef = useRef<HTMLAnchorElement | null>(null);
@@ -80,6 +83,11 @@ export function Sidebar() {
                     flatSearch={searching}
                     noteSnippet={noteSnippetsByRowId.get(row.id)}
                     searchHighlightQuery={searchHighlightQuery}
+                    searchTrail={
+                      searching
+                        ? sidebarSearchTrailLabels(nodes, row) || undefined
+                        : undefined
+                    }
                   />
                 </li>
               );

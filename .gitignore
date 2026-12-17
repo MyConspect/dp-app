@@ -25,6 +25,7 @@
 /public/search-index
 
 # misc
+/.tools
 .DS_Store
 *.pem
 /tmp
